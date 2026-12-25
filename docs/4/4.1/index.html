@@ -1,0 +1,181 @@
+<!doctype html>
+<html lang="en" dir="ltr" class="docs-wrapper plugin-docs plugin-id-default docs-version-current docs-doc-page docs-doc-id-4/4.1" data-has-hydrated="false">
+<head>
+<meta charset="UTF-8">
+<meta name="generator" content="Docusaurus v3.9.2">
+<title data-rh="true">Prioritizing findings at scale with automations | Threat Detection &amp; Response Workshop</title><meta data-rh="true" name="viewport" content="width=device-width,initial-scale=1"><meta data-rh="true" name="twitter:card" content="summary_large_image"><meta data-rh="true" property="og:image" content="https://khanhquoc4114.github.io/October-Repo2/img/aws-logo.png"><meta data-rh="true" name="twitter:image" content="https://khanhquoc4114.github.io/October-Repo2/img/aws-logo.png"><meta data-rh="true" property="og:url" content="https://khanhquoc4114.github.io/October-Repo2/docs/4/4.1"><meta data-rh="true" property="og:locale" content="en"><meta data-rh="true" property="og:locale:alternate" content="vi"><meta data-rh="true" name="docusaurus_locale" content="en"><meta data-rh="true" name="docsearch:language" content="en"><meta data-rh="true" name="docusaurus_version" content="current"><meta data-rh="true" name="docusaurus_tag" content="docs-default-current"><meta data-rh="true" name="docsearch:version" content="current"><meta data-rh="true" name="docsearch:docusaurus_tag" content="docs-default-current"><meta data-rh="true" property="og:title" content="Prioritizing findings at scale with automations | Threat Detection &amp; Response Workshop"><meta data-rh="true" name="description" content="Automate elevating finding severity"><meta data-rh="true" property="og:description" content="Automate elevating finding severity"><link data-rh="true" rel="icon" href="/October-Repo2/img/aws-logo.ico"><link data-rh="true" rel="canonical" href="https://khanhquoc4114.github.io/October-Repo2/docs/4/4.1"><link data-rh="true" rel="alternate" href="https://khanhquoc4114.github.io/October-Repo2/docs/4/4.1" hreflang="en"><link data-rh="true" rel="alternate" href="https://khanhquoc4114.github.io/October-Repo2/vi/docs/4/4.1" hreflang="vi"><link data-rh="true" rel="alternate" href="https://khanhquoc4114.github.io/October-Repo2/docs/4/4.1" hreflang="x-default"><script data-rh="true" type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"4. Managing and Prioritizing Security Findings","item":"https://khanhquoc4114.github.io/October-Repo2/docs/4/"},{"@type":"ListItem","position":2,"name":"4.1. Prioritizing findings at scale with automations","item":"https://khanhquoc4114.github.io/October-Repo2/docs/4/4.1"}]}</script><link rel="stylesheet" href="/October-Repo2/assets/css/styles.2fc93bf0.css">
+<script src="/October-Repo2/assets/js/runtime~main.71a38516.js" defer="defer"></script>
+<script src="/October-Repo2/assets/js/main.4dfa8528.js" defer="defer"></script>
+</head>
+<body class="navigation-with-keyboard">
+<svg style="display: none;"><defs>
+<symbol id="theme-svg-external-link" viewBox="0 0 24 24"><path fill="currentColor" d="M21 13v10h-21v-19h12v2h-10v15h17v-8h2zm3-12h-10.988l4.035 4-6.977 7.07 2.828 2.828 6.977-7.07 4.125 4.172v-11z"/></symbol>
+</defs></svg>
+<script>!function(){var t=function(){try{return new URLSearchParams(window.location.search).get("docusaurus-theme")}catch(t){}}()||function(){try{return window.localStorage.getItem("theme")}catch(t){}}();document.documentElement.setAttribute("data-theme",t||(window.matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light")),document.documentElement.setAttribute("data-theme-choice",t||"system")}(),function(){try{const c=new URLSearchParams(window.location.search).entries();for(var[t,e]of c)if(t.startsWith("docusaurus-data-")){var a=t.replace("docusaurus-data-","data-");document.documentElement.setAttribute(a,e)}}catch(t){}}()</script><div id="__docusaurus"><link rel="preload" as="image" href="/October-Repo2/img/aws-logo.svg"><div role="region" aria-label="Skip to main content"><a class="skipToContent_fXgn" href="#__docusaurus_skipToContent_fallback">Skip to main content</a></div><nav aria-label="Main" class="theme-layout-navbar navbar navbar--fixed-top"><div class="navbar__inner"><div class="theme-layout-navbar-left navbar__items"><button aria-label="Toggle navigation bar" aria-expanded="false" class="navbar__toggle clean-btn" type="button"><svg width="30" height="30" viewBox="0 0 30 30" aria-hidden="true"><path stroke="currentColor" stroke-linecap="round" stroke-miterlimit="10" stroke-width="2" d="M4 7h22M4 15h22M4 23h22"></path></svg></button><a class="navbar__brand" href="/October-Repo2/"><div class="navbar__logo"><img src="/October-Repo2/img/aws-logo.svg" alt="My Site Logo" class="themedComponent_mlkZ themedComponent--light_NVdE"><img src="/October-Repo2/img/aws-logo.svg" alt="My Site Logo" class="themedComponent_mlkZ themedComponent--dark_xIcU"></div><b class="navbar__title text--truncate">Threat Detection &amp; Response</b></a><a aria-current="page" class="navbar__item navbar__link navbar__link--active" href="/October-Repo2/docs/">Modules</a><a class="navbar__item navbar__link" href="/October-Repo2/contributor">Contributors</a></div><div class="theme-layout-navbar-right navbar__items navbar__items--right"><div class="navbar__item dropdown dropdown--hoverable dropdown--right"><a href="#" aria-haspopup="true" aria-expanded="false" role="button" class="navbar__link"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" class="iconLanguage_nlXk"><path fill="currentColor" d="M12.87 15.07l-2.54-2.51.03-.03c1.74-1.94 2.98-4.17 3.71-6.53H17V4h-7V2H8v2H1v1.99h11.17C11.5 7.92 10.44 9.75 9 11.35 8.07 10.32 7.3 9.19 6.69 8h-2c.73 1.63 1.73 3.17 2.98 4.56l-5.09 5.02L4 19l5-5 3.11 3.11.76-2.04zM18.5 10h-2L12 22h2l1.12-3h4.75L21 22h2l-4.5-12zm-2.62 7l1.62-4.33L19.12 17h-3.24z"></path></svg>English</a><ul class="dropdown__menu"><li><a href="/October-Repo2/docs/4/4.1" target="_self" rel="noopener noreferrer" class="dropdown__link dropdown__link--active" lang="en">English</a></li><li><a href="/October-Repo2/vi/docs/4/4.1" target="_self" rel="noopener noreferrer" class="dropdown__link" lang="vi">Tiếng Việt</a></li></ul></div><a href="https://github.com/khanhquoc4114/October-Repo2" target="_blank" rel="noopener noreferrer" class="navbar__item navbar__link">GitHub<svg width="13.5" height="13.5" aria-label="(opens in new tab)" class="iconExternalLink_nPIU"><use href="#theme-svg-external-link"></use></svg></a><div class="toggle_vylO colorModeToggle_DEke"><button class="clean-btn toggleButton_gllP toggleButtonDisabled_aARS" type="button" disabled="" title="system mode" aria-label="Switch between dark and light mode (currently system mode)"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" class="toggleIcon_g3eP lightToggleIcon_pyhR"><path fill="currentColor" d="M12,9c1.65,0,3,1.35,3,3s-1.35,3-3,3s-3-1.35-3-3S10.35,9,12,9 M12,7c-2.76,0-5,2.24-5,5s2.24,5,5,5s5-2.24,5-5 S14.76,7,12,7L12,7z M2,13l2,0c0.55,0,1-0.45,1-1s-0.45-1-1-1l-2,0c-0.55,0-1,0.45-1,1S1.45,13,2,13z M20,13l2,0c0.55,0,1-0.45,1-1 s-0.45-1-1-1l-2,0c-0.55,0-1,0.45-1,1S19.45,13,20,13z M11,2v2c0,0.55,0.45,1,1,1s1-0.45,1-1V2c0-0.55-0.45-1-1-1S11,1.45,11,2z M11,20v2c0,0.55,0.45,1,1,1s1-0.45,1-1v-2c0-0.55-0.45-1-1-1C11.45,19,11,19.45,11,20z M5.99,4.58c-0.39-0.39-1.03-0.39-1.41,0 c-0.39,0.39-0.39,1.03,0,1.41l1.06,1.06c0.39,0.39,1.03,0.39,1.41,0s0.39-1.03,0-1.41L5.99,4.58z M18.36,16.95 c-0.39-0.39-1.03-0.39-1.41,0c-0.39,0.39-0.39,1.03,0,1.41l1.06,1.06c0.39,0.39,1.03,0.39,1.41,0c0.39-0.39,0.39-1.03,0-1.41 L18.36,16.95z M19.42,5.99c0.39-0.39,0.39-1.03,0-1.41c-0.39-0.39-1.03-0.39-1.41,0l-1.06,1.06c-0.39,0.39-0.39,1.03,0,1.41 s1.03,0.39,1.41,0L19.42,5.99z M7.05,18.36c0.39-0.39,0.39-1.03,0-1.41c-0.39-0.39-1.03-0.39-1.41,0l-1.06,1.06 c-0.39,0.39-0.39,1.03,0,1.41s1.03,0.39,1.41,0L7.05,18.36z"></path></svg><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" class="toggleIcon_g3eP darkToggleIcon_wfgR"><path fill="currentColor" d="M9.37,5.51C9.19,6.15,9.1,6.82,9.1,7.5c0,4.08,3.32,7.4,7.4,7.4c0.68,0,1.35-0.09,1.99-0.27C17.45,17.19,14.93,19,12,19 c-3.86,0-7-3.14-7-7C5,9.07,6.81,6.55,9.37,5.51z M12,3c-4.97,0-9,4.03-9,9s4.03,9,9,9s9-4.03,9-9c0-0.46-0.04-0.92-0.1-1.36 c-0.98,1.37-2.58,2.26-4.4,2.26c-2.98,0-5.4-2.42-5.4-5.4c0-1.81,0.89-3.42,2.26-4.4C12.92,3.04,12.46,3,12,3L12,3z"></path></svg><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" class="toggleIcon_g3eP systemToggleIcon_QzmC"><path fill="currentColor" d="m12 21c4.971 0 9-4.029 9-9s-4.029-9-9-9-9 4.029-9 9 4.029 9 9 9zm4.95-13.95c1.313 1.313 2.05 3.093 2.05 4.95s-0.738 3.637-2.05 4.95c-1.313 1.313-3.093 2.05-4.95 2.05v-14c1.857 0 3.637 0.737 4.95 2.05z"></path></svg></button></div><div class="navbarSearchContainer_Bca1"></div></div></div><div role="presentation" class="navbar-sidebar__backdrop"></div></nav><div id="__docusaurus_skipToContent_fallback" class="theme-layout-main main-wrapper mainWrapper_z2l0"><div class="docsWrapper_hBAB"><button aria-label="Scroll back to top" class="clean-btn theme-back-to-top-button backToTopButton_sjWU" type="button"></button><div class="docRoot_UBD9"><aside class="theme-doc-sidebar-container docSidebarContainer_YfHR"><div class="sidebarViewport_aRkj"><div class="sidebar_njMd"><nav aria-label="Docs sidebar" class="menu thin-scrollbar menu_SIkG"><ul class="theme-doc-sidebar-menu menu__list"><li class="theme-doc-sidebar-item-link theme-doc-sidebar-item-link-level-1 menu__list-item"><a class="menu__link" href="/October-Repo2/docs/"><span title="Threat Detection &amp; Response Workshop" class="linkLabel_WmDU">Threat Detection &amp; Response Workshop</span></a></li><li class="theme-doc-sidebar-item-link theme-doc-sidebar-item-link-level-1 menu__list-item"><a class="menu__link" href="/October-Repo2/docs/Workshop-Instructions"><span title="1. Workshop Instructions" class="linkLabel_WmDU">1. Workshop Instructions</span></a></li><li class="theme-doc-sidebar-item-category theme-doc-sidebar-item-category-level-1 menu__list-item menu__list-item--collapsed"><div class="menu__list-item-collapsible"><a class="categoryLink_byQd menu__link menu__link--sublist" href="/October-Repo2/docs/Introduction-to-threat-detection-and-response-services/"><span title="2. Introduction to threat detection and response services" class="categoryLinkLabel_W154">2. Introduction to threat detection and response services</span></a><button aria-label="Expand sidebar category &#x27;2. Introduction to threat detection and response services&#x27;" aria-expanded="false" type="button" class="clean-btn menu__caret"></button></div></li><li class="theme-doc-sidebar-item-category theme-doc-sidebar-item-category-level-1 menu__list-item menu__list-item--collapsed"><div class="menu__list-item-collapsible"><a class="categoryLink_byQd menu__link menu__link--sublist" href="/October-Repo2/docs/3/"><span title="3. Integrating AWS Services and Partner Solutions" class="categoryLinkLabel_W154">3. Integrating AWS Services and Partner Solutions</span></a><button aria-label="Expand sidebar category &#x27;3. Integrating AWS Services and Partner Solutions&#x27;" aria-expanded="false" type="button" class="clean-btn menu__caret"></button></div></li><li class="theme-doc-sidebar-item-category theme-doc-sidebar-item-category-level-1 menu__list-item"><div class="menu__list-item-collapsible"><a class="categoryLink_byQd menu__link menu__link--sublist menu__link--active" href="/October-Repo2/docs/4/"><span title="4. Managing and Prioritizing Security Findings" class="categoryLinkLabel_W154">4. Managing and Prioritizing Security Findings</span></a><button aria-label="Collapse sidebar category &#x27;4. Managing and Prioritizing Security Findings&#x27;" aria-expanded="true" type="button" class="clean-btn menu__caret"></button></div><ul class="menu__list"><li class="theme-doc-sidebar-item-link theme-doc-sidebar-item-link-level-2 menu__list-item"><a class="menu__link menu__link--active" aria-current="page" tabindex="0" href="/October-Repo2/docs/4/4.1"><span title="4.1. Prioritizing findings at scale with automations" class="linkLabel_WmDU">4.1. Prioritizing findings at scale with automations</span></a></li><li class="theme-doc-sidebar-item-link theme-doc-sidebar-item-link-level-2 menu__list-item"><a class="menu__link" tabindex="0" href="/October-Repo2/docs/4/4.2"><span title="4.2. Suppressing findings at scale with automations" class="linkLabel_WmDU">4.2. Suppressing findings at scale with automations</span></a></li><li class="theme-doc-sidebar-item-link theme-doc-sidebar-item-link-level-2 menu__list-item"><a class="menu__link" tabindex="0" href="/October-Repo2/docs/4/4.3"><span title="4.3. Using insights for prioritization and metrics" class="linkLabel_WmDU">4.3. Using insights for prioritization and metrics</span></a></li></ul></li><li class="theme-doc-sidebar-item-category theme-doc-sidebar-item-category-level-1 menu__list-item menu__list-item--collapsed"><div class="menu__list-item-collapsible"><a class="categoryLink_byQd menu__link menu__link--sublist" href="/October-Repo2/docs/5/"><span title="5. Automating Notifications and Response" class="categoryLinkLabel_W154">5. Automating Notifications and Response</span></a><button aria-label="Expand sidebar category &#x27;5. Automating Notifications and Response&#x27;" aria-expanded="false" type="button" class="clean-btn menu__caret"></button></div></li><li class="theme-doc-sidebar-item-category theme-doc-sidebar-item-category-level-1 menu__list-item menu__list-item--collapsed"><div class="menu__list-item-collapsible"><a class="categoryLink_byQd menu__link menu__link--sublist" href="/October-Repo2/docs/6/"><span title="6. Security Simulations and Scenarios" class="categoryLinkLabel_W154">6. Security Simulations and Scenarios</span></a><button aria-label="Expand sidebar category &#x27;6. Security Simulations and Scenarios&#x27;" aria-expanded="false" type="button" class="clean-btn menu__caret"></button></div></li><li class="theme-doc-sidebar-item-category theme-doc-sidebar-item-category-level-1 menu__list-item menu__list-item--collapsed"><div class="menu__list-item-collapsible"><a class="categoryLink_byQd menu__link menu__link--sublist" href="/October-Repo2/docs/7/"><span title="7. Software Vulnerability Management" class="categoryLinkLabel_W154">7. Software Vulnerability Management</span></a><button aria-label="Expand sidebar category &#x27;7. Software Vulnerability Management&#x27;" aria-expanded="false" type="button" class="clean-btn menu__caret"></button></div></li><li class="theme-doc-sidebar-item-link theme-doc-sidebar-item-link-level-1 menu__list-item"><a class="menu__link" href="/October-Repo2/docs/8"><span title="8. Clean up resources" class="linkLabel_WmDU">8. Clean up resources</span></a></li></ul></nav></div></div></aside><main class="docMainContainer_TBSr"><div class="container padding-top--md padding-bottom--lg"><div class="row"><div class="col docItemCol_VOVn"><div class="docItemContainer_Djhp"><article><nav class="theme-doc-breadcrumbs breadcrumbsContainer_Z_bl" aria-label="Breadcrumbs"><ul class="breadcrumbs"><li class="breadcrumbs__item"><a aria-label="Home page" class="breadcrumbs__link" href="/October-Repo2/"><svg viewBox="0 0 24 24" class="breadcrumbHomeIcon_YNFT"><path d="M10 19v-5h4v5c0 .55.45 1 1 1h3c.55 0 1-.45 1-1v-7h1.7c.46 0 .68-.57.33-.87L12.67 3.6c-.38-.34-.96-.34-1.34 0l-8.36 7.53c-.34.3-.13.87.33.87H5v7c0 .55.45 1 1 1h3c.55 0 1-.45 1-1z" fill="currentColor"></path></svg></a></li><li class="breadcrumbs__item"><a class="breadcrumbs__link" href="/October-Repo2/docs/4/"><span>4. Managing and Prioritizing Security Findings</span></a></li><li class="breadcrumbs__item breadcrumbs__item--active"><span class="breadcrumbs__link">4.1. Prioritizing findings at scale with automations</span></li></ul></nav><div class="tocCollapsible_ETCw theme-doc-toc-mobile tocMobile_ITEo"><button type="button" class="clean-btn tocCollapsibleButton_TO0P">On this page</button></div><div class="theme-doc-markdown markdown"><header><h1>Prioritizing findings at scale with automations</h1></header><h4 class="anchor anchorTargetStickyNavbar_Vzrq" id="automate-elevating-finding-severity">Automate elevating finding severity<a href="#automate-elevating-finding-severity" class="hash-link" aria-label="Direct link to Automate elevating finding severity" title="Direct link to Automate elevating finding severity" translate="no">​</a></h4>
+<p>The first automation you will set up will be to elevate the severity of priority findings for business critical applications. Specifically, we want to elevate the severity of all GuardDuty findings for EC2 instances tagged for production.</p>
+<ol>
+<li class="">
+<p>Open the <strong>Automations</strong> page in Security Hub.</p>
+</li>
+<li class="">
+<p>Click <strong>Create rule</strong>.</p>
+</li>
+<li class="">
+<p>For this automation rule, we&#x27;ll start with a template. Leave &quot;Create a rule from template&quot; selected and under <strong>Rule template</strong> pick <strong>Elevate severity of findings that relate to important resources</strong>.
+<img decoding="async" loading="lazy" alt="VPC" src="/October-Repo2/assets/images/s3-4ffa057beebad892c33e9f5f9c94e32d.png" width="1280" height="446" class="img_ev3q"></p>
+</li>
+<li class="">
+<p>Change the <strong>Rule name</strong> to &quot;Elevate severity of GuardDuty findings that relate to production EC2 instances&quot;.</p>
+</li>
+<li class="">
+<p>Copy the rule name into the <strong>Rule description</strong> or type your own description.</p>
+</li>
+<li class="">
+<p>Take a moment to review the rule. We&#x27;ll need to change some of the criteria for our use case.</p>
+</li>
+<li class="">
+<p>Change the <strong>Value</strong> of the first criteria (Key: ProductName) to &quot;GuardDuty&quot;.</p>
+</li>
+<li class="">
+<p>Click <strong>Remove</strong> next to the criteria, Key: ComplianceStatus.</p>
+</li>
+<li class="">
+<p>Click <strong>Remove</strong> next to the last criteria (Key: ResourceId).</p>
+</li>
+<li class="">
+<p>Click <strong>Add criteria</strong>. For <strong>Key</strong> select <strong>ResourceTags</strong>. For <strong>Operator</strong> select <strong>EQUALS</strong>. For <strong>Value</strong>, input &quot;Environment&quot; into the top box and &quot;Production&quot; into the bottom box (this is the key-value pair for the tag).
+<img decoding="async" loading="lazy" alt="VPC" src="/October-Repo2/assets/images/s10-ee38a7e227e8c085594f2c71ddbe4c3e.png" width="1246" height="457" class="img_ev3q"></p>
+</li>
+<li class="">
+<p>In the <strong>Preview of findings that match criteria</strong> click <strong>Refresh</strong> to make sure you configured everything correctly. You should see a preview of the existing findings that meet the criteria.</p>
+</li>
+<li class="">
+<p>For this rule, we&#x27;ll elevate all the matching findings to HIGH severity. If implementing this for your organization, you may want an additional rule to elevate findings from GuardDuty that are originally HIGH to CRITICAL. In the section, <strong>Automated action</strong>, set Severity to <strong>HIGH</strong>.</p>
+</li>
+<li class="">
+<p>Leave the other default settings and click <strong>Create rule</strong>. Result:
+<img decoding="async" loading="lazy" alt="VPC" src="/October-Repo2/assets/images/s13-f088a13670549c430c3b0cd4d9aacaf0.png" width="1280" height="290" class="img_ev3q"></p>
+</li>
+</ol>
+<h4 class="anchor anchorTargetStickyNavbar_Vzrq" id="automate-adding-user-defined-fields-to-production-alerts">Automate adding user defined fields to production alerts<a href="#automate-adding-user-defined-fields-to-production-alerts" class="hash-link" aria-label="Direct link to Automate adding user defined fields to production alerts" title="Direct link to Automate adding user defined fields to production alerts" translate="no">​</a></h4>
+<p>There are circumstances where you may want to identify alerts on production resources, but not elevate the severity. One approach to this is adding notes and user defined fields. The next automation you will set up will be to add notes and user defined fields to any findings from an accounts we identify as production.</p>
+<ol start="14">
+<li class="">
+<p>Return to the <strong>Automations</strong> page in Security Hub.</p>
+</li>
+<li class="">
+<p>Click <strong>Create rule</strong>.</p>
+</li>
+<li class="">
+<p>For this automation rule, we&#x27;ll select <strong>Create custom rule</strong>.</p>
+</li>
+<li class="">
+<p>Change the <strong>Rule name</strong> to &quot;Tag production findings&quot;.</p>
+</li>
+<li class="">
+<p>Change the <strong>Rule description</strong> to &quot;Tag findings for resources in production accounts&quot;.</p>
+</li>
+<li class="">
+<p>For this rule, we only need one criteria. Set the <strong>Key</strong> to <strong>AwsAccountId</strong>. Set <strong>Operator</strong> to <strong>EQUALS</strong>. Set <strong>Value</strong> to the ID of the account you are in right now. The account ID can be found in the top right-hand corner of the AWS console. Make sure there are no spaces or dashes when copying the account ID.
+<img decoding="async" loading="lazy" alt="VPC" src="/October-Repo2/assets/images/s19-bb4173d0cd95a175f2f5236ba5f1a659.png" width="1280" height="560" class="img_ev3q"></p>
+</li>
+<li class="">
+<p>Click <strong>Refresh</strong> to preview the findings that meet the criteria.
+<img decoding="async" loading="lazy" alt="VPC" src="/October-Repo2/assets/images/s20-4d1172ef3191856e3c91343baeeece81.png" width="1280" height="596" class="img_ev3q"></p>
+</li>
+</ol>
+<div class="theme-admonition theme-admonition-warning admonition_xJq3 alert alert--warning"><div class="admonitionHeading_Gvgb"><span class="admonitionIcon_Rf37"><svg viewBox="0 0 16 16"><path fill-rule="evenodd" d="M8.893 1.5c-.183-.31-.52-.5-.887-.5s-.703.19-.886.5L.138 13.499a.98.98 0 0 0 0 1.001c.193.31.53.501.886.501h13.964c.367 0 .704-.19.877-.5a1.03 1.03 0 0 0 .01-1.002L8.893 1.5zm.133 11.497H6.987v-2.003h2.039v2.003zm0-3.004H6.987V5.987h2.039v4.006z"></path></svg></span>warning</div><div class="admonitionContent_BuS1"><p><strong>Note to Participants</strong>: Do to limitations in Workshop Studio, you only have one account, so this automation rule will apply to every one of your findings. However, in a multi-account architecture where you have set up a delegated admin through AWS Organization, you will be able to follow the same instructions and identify one or more accounts, selectively, as production.</p></div></div>
+<ol start="21">
+<li class="">
+<p>Scroll down to <strong>Automated</strong> action. For <strong>Note</strong> input &quot;This finding is in a production account (identified via automation rule)&quot;.</p>
+</li>
+<li class="">
+<p>Click <strong>Add another key-value pair</strong>. For <strong>Key</strong> input &quot;Environment&quot;. For <strong>Value</strong> input &quot;Production&quot;.
+<img decoding="async" loading="lazy" alt="VPC" src="/October-Repo2/assets/images/s22-d26d012b794daf4e480f6a04bc0855f7.png" width="1006" height="281" class="img_ev3q"></p>
+</li>
+<li class="">
+<p>Leave the other default settings and click <strong>Create rule</strong>.</p>
+</li>
+<li class="">
+<p>If you want to review a rule you created, you can click the <strong>Name</strong> of the rule from the Automations page. Click the name <strong>Tag Production findings</strong>.</p>
+</li>
+</ol>
+<p><img decoding="async" loading="lazy" alt="VPC" src="/October-Repo2/assets/images/s24b-4db00cb3358b4610f06393c3a72a6e96.png" width="1280" height="579" class="img_ev3q">
+Another rule:
+<img decoding="async" loading="lazy" alt="VPC" src="/October-Repo2/assets/images/s24a-e02e9761ad5272df12b383811d128141.png" width="1280" height="614" class="img_ev3q"></p>
+<h4 class="anchor anchorTargetStickyNavbar_Vzrq" id="automate-adding-user-defined-fields-to-findings-aligned-to-organization-goals">Automate adding user defined fields to findings aligned to organization goals<a href="#automate-adding-user-defined-fields-to-findings-aligned-to-organization-goals" class="hash-link" aria-label="Direct link to Automate adding user defined fields to findings aligned to organization goals" title="Direct link to Automate adding user defined fields to findings aligned to organization goals" translate="no">​</a></h4>
+<p>Next, set up automation similar to the last automation rule, but instead of adding user-defined fields to findings in production accounts, add them to findings that meet the criteria of an organization goal. In this case, the organization goal will be to secure AWS accounts and IAM. To implement this, your automation criteria will be findings from Security Hub controls for &quot;Account&quot; and &quot;IAM&quot;.</p>
+<ol start="35">
+<li class="">
+<p>(The index 35 is from Workshop, not a mistake from the author) Return to the <strong>Automations</strong> page in Security Hub.</p>
+</li>
+<li class="">
+<p>Click <strong>Create rule</strong>.</p>
+</li>
+<li class="">
+<p>Select <strong>Create custom rule</strong>.</p>
+</li>
+<li class="">
+<p>Change the <strong>Rule name</strong> to &quot;Tag findings for security goal&quot;.</p>
+</li>
+<li class="">
+<p>Change the <strong>Rule description</strong> to &quot;Tag findings for security goal, secure IAM and accounts.&quot;.</p>
+</li>
+<li class="">
+<p>We want our criteria to match all findings for Security Hub controls for &quot;Account&quot; or &quot;IAM&quot;. Under Criteria, select GeneratorId for Key.</p>
+</li>
+<li class="">
+<p>Select <strong>PREFIX</strong> for <strong>Operator</strong>. By selecting &quot;PREFIX&quot; we don&#x27;t need criteria for every individual control. If you have enabled &quot;Consolidated control findings&quot; (which is the case for this account), you will just need to look for 2 control ID prefixes.</p>
+</li>
+<li class="">
+<p>For <strong>Value</strong>, input &quot;security-control/Account&quot;. This will match any finding for a Security Hub control ID starting with &quot;security-control/Account&quot;.</p>
+</li>
+<li class="">
+<p>Below the <strong>Value</strong> input box, click <strong>Add another value</strong>. This will create a second Operator and Value input for the same Key.</p>
+</li>
+<li class="">
+<p>For the second <strong>Operator</strong> and <strong>Value</strong>, input <strong>PREFIX</strong> and &quot;security-control/IAM&quot;, respectively.
+<img decoding="async" loading="lazy" alt="VPC" src="/October-Repo2/assets/images/s44-e546518f14daaeb95446acc37788fba4.png" width="1280" height="702" class="img_ev3q"></p>
+</li>
+<li class="">
+<p>Click Refresh to preview the matching findings.</p>
+</li>
+</ol>
+<p><img decoding="async" loading="lazy" alt="VPC" src="/October-Repo2/assets/images/s45-4d4bb567c3308d107a92b5e26cc9c174.png" width="1280" height="464" class="img_ev3q"></p>
+<ol start="46">
+<li class="">
+<p>Under Automated action, click <strong>Add another key-value pair</strong>. For Key, input &quot;security-goal&quot;. For <strong>Value</strong>, input &quot;account-and-iam&quot;.</p>
+</li>
+<li class="">
+<p>Leave the other default settings and click <strong>Create rule</strong>. Remember, you can use user-defined fields for filtering findings and creating insights in Security Hub if you want an easy we way track goals at an organization and account level.
+<img decoding="async" loading="lazy" alt="VPC" src="/October-Repo2/assets/images/s47-2c685abf6334aa73c7ff57e388ee213d.png" width="1280" height="618" class="img_ev3q"></p>
+</li>
+</ol>
+<h4 class="anchor anchorTargetStickyNavbar_Vzrq" id="review-findings-updated-by-automation-rules">Review findings updated by automation rules<a href="#review-findings-updated-by-automation-rules" class="hash-link" aria-label="Direct link to Review findings updated by automation rules" title="Direct link to Review findings updated by automation rules" translate="no">​</a></h4>
+<ol start="48">
+<li class="">
+<p>Navigate to the <strong>Findings</strong> page in Security Hub.</p>
+</li>
+<li class="">
+<p>Look for a finding that has the comment icon next to the Updated at time.</p>
+</li>
+<li class="">
+<p>Click the title of a finding that has the comment icon next to the Updated at time to open the finding details.
+<img decoding="async" loading="lazy" alt="VPC" src="/October-Repo2/assets/images/s50-942918a3caed584a601485323dfa12ca.png" width="1280" height="366" class="img_ev3q"></p>
+</li>
+<li class="">
+<p>Expand the <strong>Notes</strong> section to see the note created by our automation rule.</p>
+</li>
+<li class="">
+<p>Click the <strong>History</strong> tab at the top of the finding details. You can see the timestamp of when and how the finding was updated by the automation rule.
+<img decoding="async" loading="lazy" alt="VPC" src="/October-Repo2/assets/images/s52-d730df670fa501a82059ecca8fb97914.png" width="1280" height="426" class="img_ev3q"></p>
+</li>
+</ol>
+<p>Watch another finding (after 5 minutes):
+<img decoding="async" loading="lazy" alt="VPC" src="/October-Repo2/assets/images/s52b-0cebdd15f9e7ac13d1ffb37a0c89281f.png" width="1280" height="460" class="img_ev3q"></p>
+<p>See the whole history:
+<img decoding="async" loading="lazy" alt="VPC" src="/October-Repo2/assets/images/s52d-3fd02f6cf6c4940961ac6daa17be5af9.png" width="333" height="720" class="img_ev3q"></p>
+<p>After 3 more minutes, the note is updated:
+<img decoding="async" loading="lazy" alt="VPC" src="/October-Repo2/assets/images/s52c-660017c5648d6a23ca8c76a9957366a1.png" width="1280" height="534" class="img_ev3q"></p></div><footer class="theme-doc-footer docusaurus-mt-lg"><div class="row margin-top--sm theme-doc-footer-edit-meta-row"><div class="col noPrint_WFHX"><a href="https://github.com/khanhquoc4114/October-Repo2/tree/main/packages/create-docusaurus/templates/shared/docs/4/4.1.md" target="_blank" rel="noopener noreferrer" class="theme-edit-this-page"><svg fill="currentColor" height="20" width="20" viewBox="0 0 40 40" class="iconEdit_Z9Sw" aria-hidden="true"><g><path d="m34.5 11.7l-3 3.1-6.3-6.3 3.1-3q0.5-0.5 1.2-0.5t1.1 0.5l3.9 3.9q0.5 0.4 0.5 1.1t-0.5 1.2z m-29.5 17.1l18.4-18.5 6.3 6.3-18.4 18.4h-6.3v-6.2z"></path></g></svg>Edit this page</a></div><div class="col lastUpdated_JAkA"></div></div></footer></article><nav class="docusaurus-mt-lg pagination-nav" aria-label="Docs pages"><a class="pagination-nav__link pagination-nav__link--prev" href="/October-Repo2/docs/4/"><div class="pagination-nav__sublabel">Previous</div><div class="pagination-nav__label">4. Managing and Prioritizing Security Findings</div></a><a class="pagination-nav__link pagination-nav__link--next" href="/October-Repo2/docs/4/4.2"><div class="pagination-nav__sublabel">Next</div><div class="pagination-nav__label">4.2. Suppressing findings at scale with automations</div></a></nav></div></div><div class="col col--3"><div class="tableOfContents_bqdL thin-scrollbar theme-doc-toc-desktop"></div></div></div></div></main></div></div></div><footer class="theme-layout-footer footer footer--dark"><div class="container container-fluid"><div class="footer__bottom text--center"><div class="footer__copyright">Built with ❤️ at AWS. <br> Copyright © 2026 My Project, Inc. Built with Docusaurus.</div></div></div></footer></div>
+</body>
+</html>

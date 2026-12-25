@@ -1,0 +1,181 @@
+<!doctype html>
+<html lang="vi" dir="ltr" class="docs-wrapper plugin-docs plugin-id-default docs-version-current docs-doc-page docs-doc-id-4/4.1" data-has-hydrated="false">
+<head>
+<meta charset="UTF-8">
+<meta name="generator" content="Docusaurus v3.9.2">
+<title data-rh="true">Tự động hóa uu tiên các phát hiện quy mô lớn | Threat Detection &amp; Response Workshop</title><meta data-rh="true" name="viewport" content="width=device-width,initial-scale=1"><meta data-rh="true" name="twitter:card" content="summary_large_image"><meta data-rh="true" property="og:image" content="https://khanhquoc4114.github.io/October-Repo2/vi/img/aws-logo.png"><meta data-rh="true" name="twitter:image" content="https://khanhquoc4114.github.io/October-Repo2/vi/img/aws-logo.png"><meta data-rh="true" property="og:url" content="https://khanhquoc4114.github.io/October-Repo2/vi/docs/4/4.1"><meta data-rh="true" property="og:locale" content="vi"><meta data-rh="true" property="og:locale:alternate" content="en"><meta data-rh="true" name="docusaurus_locale" content="vi"><meta data-rh="true" name="docsearch:language" content="vi"><meta data-rh="true" name="docusaurus_version" content="current"><meta data-rh="true" name="docusaurus_tag" content="docs-default-current"><meta data-rh="true" name="docsearch:version" content="current"><meta data-rh="true" name="docsearch:docusaurus_tag" content="docs-default-current"><meta data-rh="true" property="og:title" content="Tự động hóa uu tiên các phát hiện quy mô lớn | Threat Detection &amp; Response Workshop"><meta data-rh="true" name="description" content="Tự động nâng cao mức độ nghiêm trọng của các phát hiện"><meta data-rh="true" property="og:description" content="Tự động nâng cao mức độ nghiêm trọng của các phát hiện"><link data-rh="true" rel="icon" href="/October-Repo2/vi/img/aws-logo.ico"><link data-rh="true" rel="canonical" href="https://khanhquoc4114.github.io/October-Repo2/vi/docs/4/4.1"><link data-rh="true" rel="alternate" href="https://khanhquoc4114.github.io/October-Repo2/docs/4/4.1" hreflang="en"><link data-rh="true" rel="alternate" href="https://khanhquoc4114.github.io/October-Repo2/vi/docs/4/4.1" hreflang="vi"><link data-rh="true" rel="alternate" href="https://khanhquoc4114.github.io/October-Repo2/docs/4/4.1" hreflang="x-default"><script data-rh="true" type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"4. Quản lý và Ưu tiên các phát hiện bảo mật","item":"https://khanhquoc4114.github.io/October-Repo2/vi/docs/4/"},{"@type":"ListItem","position":2,"name":"4.1. Tự động hóa uu tiên các phát hiện quy mô lớn","item":"https://khanhquoc4114.github.io/October-Repo2/vi/docs/4/4.1"}]}</script><link rel="stylesheet" href="/October-Repo2/vi/assets/css/styles.2fc93bf0.css">
+<script src="/October-Repo2/vi/assets/js/runtime~main.3b7e24ff.js" defer="defer"></script>
+<script src="/October-Repo2/vi/assets/js/main.56ee82da.js" defer="defer"></script>
+</head>
+<body class="navigation-with-keyboard">
+<svg style="display: none;"><defs>
+<symbol id="theme-svg-external-link" viewBox="0 0 24 24"><path fill="currentColor" d="M21 13v10h-21v-19h12v2h-10v15h17v-8h2zm3-12h-10.988l4.035 4-6.977 7.07 2.828 2.828 6.977-7.07 4.125 4.172v-11z"/></symbol>
+</defs></svg>
+<script>!function(){var t=function(){try{return new URLSearchParams(window.location.search).get("docusaurus-theme")}catch(t){}}()||function(){try{return window.localStorage.getItem("theme")}catch(t){}}();document.documentElement.setAttribute("data-theme",t||(window.matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light")),document.documentElement.setAttribute("data-theme-choice",t||"system")}(),function(){try{const c=new URLSearchParams(window.location.search).entries();for(var[t,e]of c)if(t.startsWith("docusaurus-data-")){var a=t.replace("docusaurus-data-","data-");document.documentElement.setAttribute(a,e)}}catch(t){}}()</script><div id="__docusaurus"><link rel="preload" as="image" href="/October-Repo2/vi/img/aws-logo.svg"><div role="region" aria-label="Chuyển tới nội dung chính"><a class="skipToContent_fXgn" href="#__docusaurus_skipToContent_fallback">Chuyển tới nội dung chính</a></div><nav aria-label="Thanh điều hướng" class="theme-layout-navbar navbar navbar--fixed-top"><div class="navbar__inner"><div class="theme-layout-navbar-left navbar__items"><button aria-label="Đóng - mở thanh điều hướng" aria-expanded="false" class="navbar__toggle clean-btn" type="button"><svg width="30" height="30" viewBox="0 0 30 30" aria-hidden="true"><path stroke="currentColor" stroke-linecap="round" stroke-miterlimit="10" stroke-width="2" d="M4 7h22M4 15h22M4 23h22"></path></svg></button><a class="navbar__brand" href="/October-Repo2/vi/"><div class="navbar__logo"><img src="/October-Repo2/vi/img/aws-logo.svg" alt="My Site Logo" class="themedComponent_mlkZ themedComponent--light_NVdE"><img src="/October-Repo2/vi/img/aws-logo.svg" alt="My Site Logo" class="themedComponent_mlkZ themedComponent--dark_xIcU"></div><b class="navbar__title text--truncate">Threat Detection &amp; Response</b></a><a aria-current="page" class="navbar__item navbar__link navbar__link--active" href="/October-Repo2/vi/docs/">Modules</a><a class="navbar__item navbar__link" href="/October-Repo2/vi/contributor">Contributors</a></div><div class="theme-layout-navbar-right navbar__items navbar__items--right"><div class="navbar__item dropdown dropdown--hoverable dropdown--right"><a href="#" aria-haspopup="true" aria-expanded="false" role="button" class="navbar__link"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" class="iconLanguage_nlXk"><path fill="currentColor" d="M12.87 15.07l-2.54-2.51.03-.03c1.74-1.94 2.98-4.17 3.71-6.53H17V4h-7V2H8v2H1v1.99h11.17C11.5 7.92 10.44 9.75 9 11.35 8.07 10.32 7.3 9.19 6.69 8h-2c.73 1.63 1.73 3.17 2.98 4.56l-5.09 5.02L4 19l5-5 3.11 3.11.76-2.04zM18.5 10h-2L12 22h2l1.12-3h4.75L21 22h2l-4.5-12zm-2.62 7l1.62-4.33L19.12 17h-3.24z"></path></svg>Tiếng Việt</a><ul class="dropdown__menu"><li><a href="/October-Repo2/docs/4/4.1" target="_self" rel="noopener noreferrer" class="dropdown__link" lang="en">English</a></li><li><a href="/October-Repo2/vi/docs/4/4.1" target="_self" rel="noopener noreferrer" class="dropdown__link dropdown__link--active" lang="vi">Tiếng Việt</a></li></ul></div><a href="https://github.com/khanhquoc4114/October-Repo2" target="_blank" rel="noopener noreferrer" class="navbar__item navbar__link">GitHub<svg width="13.5" height="13.5" aria-label="(opens in new tab)" class="iconExternalLink_nPIU"><use href="#theme-svg-external-link"></use></svg></a><div class="toggle_vylO colorModeToggle_DEke"><button class="clean-btn toggleButton_gllP toggleButtonDisabled_aARS" type="button" disabled="" title="system mode" aria-label="Chuyển đổi chế độ sáng và tối (hiện tại là system mode)"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" class="toggleIcon_g3eP lightToggleIcon_pyhR"><path fill="currentColor" d="M12,9c1.65,0,3,1.35,3,3s-1.35,3-3,3s-3-1.35-3-3S10.35,9,12,9 M12,7c-2.76,0-5,2.24-5,5s2.24,5,5,5s5-2.24,5-5 S14.76,7,12,7L12,7z M2,13l2,0c0.55,0,1-0.45,1-1s-0.45-1-1-1l-2,0c-0.55,0-1,0.45-1,1S1.45,13,2,13z M20,13l2,0c0.55,0,1-0.45,1-1 s-0.45-1-1-1l-2,0c-0.55,0-1,0.45-1,1S19.45,13,20,13z M11,2v2c0,0.55,0.45,1,1,1s1-0.45,1-1V2c0-0.55-0.45-1-1-1S11,1.45,11,2z M11,20v2c0,0.55,0.45,1,1,1s1-0.45,1-1v-2c0-0.55-0.45-1-1-1C11.45,19,11,19.45,11,20z M5.99,4.58c-0.39-0.39-1.03-0.39-1.41,0 c-0.39,0.39-0.39,1.03,0,1.41l1.06,1.06c0.39,0.39,1.03,0.39,1.41,0s0.39-1.03,0-1.41L5.99,4.58z M18.36,16.95 c-0.39-0.39-1.03-0.39-1.41,0c-0.39,0.39-0.39,1.03,0,1.41l1.06,1.06c0.39,0.39,1.03,0.39,1.41,0c0.39-0.39,0.39-1.03,0-1.41 L18.36,16.95z M19.42,5.99c0.39-0.39,0.39-1.03,0-1.41c-0.39-0.39-1.03-0.39-1.41,0l-1.06,1.06c-0.39,0.39-0.39,1.03,0,1.41 s1.03,0.39,1.41,0L19.42,5.99z M7.05,18.36c0.39-0.39,0.39-1.03,0-1.41c-0.39-0.39-1.03-0.39-1.41,0l-1.06,1.06 c-0.39,0.39-0.39,1.03,0,1.41s1.03,0.39,1.41,0L7.05,18.36z"></path></svg><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" class="toggleIcon_g3eP darkToggleIcon_wfgR"><path fill="currentColor" d="M9.37,5.51C9.19,6.15,9.1,6.82,9.1,7.5c0,4.08,3.32,7.4,7.4,7.4c0.68,0,1.35-0.09,1.99-0.27C17.45,17.19,14.93,19,12,19 c-3.86,0-7-3.14-7-7C5,9.07,6.81,6.55,9.37,5.51z M12,3c-4.97,0-9,4.03-9,9s4.03,9,9,9s9-4.03,9-9c0-0.46-0.04-0.92-0.1-1.36 c-0.98,1.37-2.58,2.26-4.4,2.26c-2.98,0-5.4-2.42-5.4-5.4c0-1.81,0.89-3.42,2.26-4.4C12.92,3.04,12.46,3,12,3L12,3z"></path></svg><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" class="toggleIcon_g3eP systemToggleIcon_QzmC"><path fill="currentColor" d="m12 21c4.971 0 9-4.029 9-9s-4.029-9-9-9-9 4.029-9 9 4.029 9 9 9zm4.95-13.95c1.313 1.313 2.05 3.093 2.05 4.95s-0.738 3.637-2.05 4.95c-1.313 1.313-3.093 2.05-4.95 2.05v-14c1.857 0 3.637 0.737 4.95 2.05z"></path></svg></button></div><div class="navbarSearchContainer_Bca1"></div></div></div><div role="presentation" class="navbar-sidebar__backdrop"></div></nav><div id="__docusaurus_skipToContent_fallback" class="theme-layout-main main-wrapper mainWrapper_z2l0"><div class="docsWrapper_hBAB"><button aria-label="Trở lại đầu trang" class="clean-btn theme-back-to-top-button backToTopButton_sjWU" type="button"></button><div class="docRoot_UBD9"><aside class="theme-doc-sidebar-container docSidebarContainer_YfHR"><div class="sidebarViewport_aRkj"><div class="sidebar_njMd"><nav aria-label="Thanh điều hướng tài liệu" class="menu thin-scrollbar menu_SIkG"><ul class="theme-doc-sidebar-menu menu__list"><li class="theme-doc-sidebar-item-link theme-doc-sidebar-item-link-level-1 menu__list-item"><a class="menu__link" href="/October-Repo2/vi/docs/"><span title="Threat Detection &amp; Response Workshop" class="linkLabel_WmDU">Threat Detection &amp; Response Workshop</span></a></li><li class="theme-doc-sidebar-item-link theme-doc-sidebar-item-link-level-1 menu__list-item"><a class="menu__link" href="/October-Repo2/vi/docs/Workshop-Instructions"><span title="1. Giới thiệu workshop" class="linkLabel_WmDU">1. Giới thiệu workshop</span></a></li><li class="theme-doc-sidebar-item-category theme-doc-sidebar-item-category-level-1 menu__list-item menu__list-item--collapsed"><div class="menu__list-item-collapsible"><a class="categoryLink_byQd menu__link menu__link--sublist" href="/October-Repo2/vi/docs/Introduction-to-threat-detection-and-response-services/"><span title="2. Giới thiệu về các dịch vụ phát hiện và ứng phó mối đe dọa" class="categoryLinkLabel_W154">2. Giới thiệu về các dịch vụ phát hiện và ứng phó mối đe dọa</span></a><button aria-label="Xem thêm danh mục &#x27;2. Giới thiệu về các dịch vụ phát hiện và ứng phó mối đe dọa&#x27;" aria-expanded="false" type="button" class="clean-btn menu__caret"></button></div></li><li class="theme-doc-sidebar-item-category theme-doc-sidebar-item-category-level-1 menu__list-item menu__list-item--collapsed"><div class="menu__list-item-collapsible"><a class="categoryLink_byQd menu__link menu__link--sublist" href="/October-Repo2/vi/docs/3/"><span title="3. Tích hợp Dịch vụ AWS và Giải pháp Đối tác" class="categoryLinkLabel_W154">3. Tích hợp Dịch vụ AWS và Giải pháp Đối tác</span></a><button aria-label="Xem thêm danh mục &#x27;3. Tích hợp Dịch vụ AWS và Giải pháp Đối tác&#x27;" aria-expanded="false" type="button" class="clean-btn menu__caret"></button></div></li><li class="theme-doc-sidebar-item-category theme-doc-sidebar-item-category-level-1 menu__list-item"><div class="menu__list-item-collapsible"><a class="categoryLink_byQd menu__link menu__link--sublist menu__link--active" href="/October-Repo2/vi/docs/4/"><span title="4. Quản lý và Ưu tiên các phát hiện bảo mật" class="categoryLinkLabel_W154">4. Quản lý và Ưu tiên các phát hiện bảo mật</span></a><button aria-label="Thu gọn danh mục &#x27;4. Quản lý và Ưu tiên các phát hiện bảo mật&#x27;" aria-expanded="true" type="button" class="clean-btn menu__caret"></button></div><ul class="menu__list"><li class="theme-doc-sidebar-item-link theme-doc-sidebar-item-link-level-2 menu__list-item"><a class="menu__link menu__link--active" aria-current="page" tabindex="0" href="/October-Repo2/vi/docs/4/4.1"><span title="4.1. Tự động hóa uu tiên các phát hiện quy mô lớn" class="linkLabel_WmDU">4.1. Tự động hóa uu tiên các phát hiện quy mô lớn</span></a></li><li class="theme-doc-sidebar-item-link theme-doc-sidebar-item-link-level-2 menu__list-item"><a class="menu__link" tabindex="0" href="/October-Repo2/vi/docs/4/4.2"><span title="4.2. Tự động ẩn các phát hiện bảo mật với quy mô lớn" class="linkLabel_WmDU">4.2. Tự động ẩn các phát hiện bảo mật với quy mô lớn</span></a></li><li class="theme-doc-sidebar-item-link theme-doc-sidebar-item-link-level-2 menu__list-item"><a class="menu__link" tabindex="0" href="/October-Repo2/vi/docs/4/4.3"><span title="4.3. Sử dụng insights để ưu tiên và đo lường" class="linkLabel_WmDU">4.3. Sử dụng insights để ưu tiên và đo lường</span></a></li></ul></li><li class="theme-doc-sidebar-item-category theme-doc-sidebar-item-category-level-1 menu__list-item menu__list-item--collapsed"><div class="menu__list-item-collapsible"><a class="categoryLink_byQd menu__link menu__link--sublist" href="/October-Repo2/vi/docs/5/"><span title="5. Tự động hóa thông báo và ứng phó" class="categoryLinkLabel_W154">5. Tự động hóa thông báo và ứng phó</span></a><button aria-label="Xem thêm danh mục &#x27;5. Tự động hóa thông báo và ứng phó&#x27;" aria-expanded="false" type="button" class="clean-btn menu__caret"></button></div></li><li class="theme-doc-sidebar-item-category theme-doc-sidebar-item-category-level-1 menu__list-item menu__list-item--collapsed"><div class="menu__list-item-collapsible"><a class="categoryLink_byQd menu__link menu__link--sublist" href="/October-Repo2/vi/docs/6/"><span title="6. Mô phỏng và kịch bản bảo mật" class="categoryLinkLabel_W154">6. Mô phỏng và kịch bản bảo mật</span></a><button aria-label="Xem thêm danh mục &#x27;6. Mô phỏng và kịch bản bảo mật&#x27;" aria-expanded="false" type="button" class="clean-btn menu__caret"></button></div></li><li class="theme-doc-sidebar-item-category theme-doc-sidebar-item-category-level-1 menu__list-item menu__list-item--collapsed"><div class="menu__list-item-collapsible"><a class="categoryLink_byQd menu__link menu__link--sublist" href="/October-Repo2/vi/docs/7/"><span title="7. Quản lý Lỗ hổng Phần mềm" class="categoryLinkLabel_W154">7. Quản lý Lỗ hổng Phần mềm</span></a><button aria-label="Xem thêm danh mục &#x27;7. Quản lý Lỗ hổng Phần mềm&#x27;" aria-expanded="false" type="button" class="clean-btn menu__caret"></button></div></li><li class="theme-doc-sidebar-item-link theme-doc-sidebar-item-link-level-1 menu__list-item"><a class="menu__link" href="/October-Repo2/vi/docs/8"><span title="8. Dọn dẹp tài nguyên" class="linkLabel_WmDU">8. Dọn dẹp tài nguyên</span></a></li></ul></nav></div></div></aside><main class="docMainContainer_TBSr"><div class="container padding-top--md padding-bottom--lg"><div class="row"><div class="col docItemCol_VOVn"><div class="docItemContainer_Djhp"><article><nav class="theme-doc-breadcrumbs breadcrumbsContainer_Z_bl" aria-label="Liên kết điều hướng"><ul class="breadcrumbs"><li class="breadcrumbs__item"><a aria-label="Trang chủ" class="breadcrumbs__link" href="/October-Repo2/vi/"><svg viewBox="0 0 24 24" class="breadcrumbHomeIcon_YNFT"><path d="M10 19v-5h4v5c0 .55.45 1 1 1h3c.55 0 1-.45 1-1v-7h1.7c.46 0 .68-.57.33-.87L12.67 3.6c-.38-.34-.96-.34-1.34 0l-8.36 7.53c-.34.3-.13.87.33.87H5v7c0 .55.45 1 1 1h3c.55 0 1-.45 1-1z" fill="currentColor"></path></svg></a></li><li class="breadcrumbs__item"><a class="breadcrumbs__link" href="/October-Repo2/vi/docs/4/"><span>4. Quản lý và Ưu tiên các phát hiện bảo mật</span></a></li><li class="breadcrumbs__item breadcrumbs__item--active"><span class="breadcrumbs__link">4.1. Tự động hóa uu tiên các phát hiện quy mô lớn</span></li></ul></nav><div class="tocCollapsible_ETCw theme-doc-toc-mobile tocMobile_ITEo"><button type="button" class="clean-btn tocCollapsibleButton_TO0P">Trên trang này</button></div><div class="theme-doc-markdown markdown"><header><h1>Tự động hóa uu tiên các phát hiện quy mô lớn</h1></header><h4 class="anchor anchorTargetStickyNavbar_Vzrq" id="tự-động-nâng-cao-mức-độ-nghiêm-trọng-của-các-phát-hiện">Tự động nâng cao mức độ nghiêm trọng của các phát hiện<a href="#tự-động-nâng-cao-mức-độ-nghiêm-trọng-của-các-phát-hiện" class="hash-link" aria-label="Đường dẫn trực tiếp đến Tự động nâng cao mức độ nghiêm trọng của các phát hiện" title="Đường dẫn trực tiếp đến Tự động nâng cao mức độ nghiêm trọng của các phát hiện" translate="no">​</a></h4>
+<p>Bước đầu tiên bạn sẽ thiết lập là nâng cao mức độ nghiêm trọng của các phát hiện ưu tiên cho các ứng dụng quan trọng trong doanh nghiệp. Cụ thể, chúng ta muốn nâng cao mức độ nghiêm trọng của tất cả các phát hiện từ GuardDuty cho các EC2 instances được gán nhãn cho môi trường sản xuất.</p>
+<ol>
+<li class="">
+<p>Mở trang <strong>Automations</strong> trong Security Hub.</p>
+</li>
+<li class="">
+<p>Chọn <strong>Create rule</strong>.</p>
+</li>
+<li class="">
+<p>Đối với quy tắc tự động hóa này, chúng ta sẽ bắt đầu với một template. Giữ &quot;Create a rule from template&quot; được chọn và dưới <strong>Rule template</strong> chọn <strong>Elevate severity of findings that relate to important resources</strong>.
+<img decoding="async" loading="lazy" alt="VPC" src="/October-Repo2/vi/assets/images/s3-4ffa057beebad892c33e9f5f9c94e32d.png" width="1280" height="446" class="img_ev3q"></p>
+</li>
+<li class="">
+<p>Thay đổi <strong>Rule name</strong> thành &quot;Elevate severity of GuardDuty findings that relate to production EC2 instances&quot;.</p>
+</li>
+<li class="">
+<p>Sao chép tên Rule vào <strong>Rule description</strong> hoặc nhập mô tả của riêng bạn.</p>
+</li>
+<li class="">
+<p>Dành một chút thời gian để xem lại rule. Cần thay đổi một số tiêu chí cho trường hợp sử dụng của chúng ta.</p>
+</li>
+<li class="">
+<p>Thay đổi <strong>Value</strong> của tiêu chí đầu tiên (Key: ProductName) thành &quot;GuardDuty&quot;.</p>
+</li>
+<li class="">
+<p>Chọn <strong>Remove</strong> bên cạnh tiêu chí, Key: ComplianceStatus.</p>
+</li>
+<li class="">
+<p>Chọn <strong>Remove</strong> bên cạnh tiêu chí cuối cùng (Key: ResourceId).</p>
+</li>
+<li class="">
+<p>Chọn <strong>Add criteria</strong>. Đối với <strong>Key</strong> chọn <strong>ResourceTags</strong>. Đối với <strong>Operator</strong> chọn <strong>EQUALS</strong>. Đối với <strong>Value</strong>, nhập &quot;Environment&quot; vào ô trên và &quot;Production&quot; và ô dưới (đây là cặp key-value cho tag).
+<img decoding="async" loading="lazy" alt="VPC" src="/October-Repo2/vi/assets/images/s10-ee38a7e227e8c085594f2c71ddbe4c3e.png" width="1246" height="457" class="img_ev3q"></p>
+</li>
+<li class="">
+<p>Trong <strong>Preview of findings that match criteria</strong> chọn <strong>Refresh</strong> để đảm bảo bạn đã cấu hình đúng mọi thứ. Bạn sẽ thấy một bản xem trước các phát hiện hiện có đáp ứng tiêu chí.</p>
+</li>
+<li class="">
+<p>Đối với rule này, chúng ta sẽ nâng cao tất cả các phát hiện phù hợp lên mức độ nghiêm trọng HIGH . Nếu thực hiện điều này cho tổ chức của bạn, bạn có thể muốn thêm một quy tắc khác để nâng cao các phát hiện từ GuardDuty mà ban đầu là HIGH lên mức độ nghiêm trọng CRITICAL. Trong phần <strong>Automated action</strong>, đặt Severity thành <strong>HIGH</strong>.</p>
+</li>
+<li class="">
+<p>Giữ các cài đặt mặc định khác và chọn <strong>Create rule</strong>. Kết quả:
+<img decoding="async" loading="lazy" alt="VPC" src="/October-Repo2/vi/assets/images/s13-f088a13670549c430c3b0cd4d9aacaf0.png" width="1280" height="290" class="img_ev3q"></p>
+</li>
+</ol>
+<h4 class="anchor anchorTargetStickyNavbar_Vzrq" id="tự-động-thêm-các-trường-do-người-dùng-định-nghĩa-vào-cảnh-báo-sản-xuất">Tự động thêm các trường do người dùng định nghĩa vào cảnh báo sản xuất<a href="#tự-động-thêm-các-trường-do-người-dùng-định-nghĩa-vào-cảnh-báo-sản-xuất" class="hash-link" aria-label="Đường dẫn trực tiếp đến Tự động thêm các trường do người dùng định nghĩa vào cảnh báo sản xuất" title="Đường dẫn trực tiếp đến Tự động thêm các trường do người dùng định nghĩa vào cảnh báo sản xuất" translate="no">​</a></h4>
+<p>Có những trường hợp bạn có thể muốn xác định các cảnh báo trên các tài nguyên trong môi trường sản xuất, nhưng không nâng cao mức độ nghiêm trọng. Một cách tiếp cận để thực hiện điều này là thêm ghi chú và các trường do người dùng định nghĩa. Quy tắc tự động hóa tiếp theo bạn sẽ thiết lập là thêm ghi chú và các trường do người dùng định nghĩa vào bất kỳ phát hiện nào từ các tài khoản chúng tôi xác định là môi trường sản xuất.</p>
+<ol start="14">
+<li class="">
+<p>Quay lại trang <strong>Automations</strong> trong in Security Hub.</p>
+</li>
+<li class="">
+<p>Chọn <strong>Create rule</strong>.</p>
+</li>
+<li class="">
+<p>Đối với quy tắc tự động hóa này, chúng ta sẽ chọn <strong>Create custom rule</strong>.</p>
+</li>
+<li class="">
+<p>Thay đổi <strong>tên Rule</strong> thành &quot;Tag production findings&quot;.</p>
+</li>
+<li class="">
+<p>Thay đổi <strong>Rule description</strong> thành &quot;Tag findings for resources in production accounts&quot;.</p>
+</li>
+<li class="">
+<p>Đối với rule này, chúng ta chỉ cần một tiêu chí. Đặt <strong>Key</strong> thành <strong>AwsAccountId</strong>. Đặt <strong>Operator</strong> thành <strong>EQUALS</strong>. Đặt <strong>Value</strong> thành ID tài khoản của bạn. ID tài khoản có thể được tìm thấy ở góc trên bên phải của bảng điều khiển AWS. Đảm bảo không có khoảng trắng hoặc dấu gạch ngang khi sao chép ID tài khoản.
+<img decoding="async" loading="lazy" alt="VPC" src="/October-Repo2/vi/assets/images/s19-bb4173d0cd95a175f2f5236ba5f1a659.png" width="1280" height="560" class="img_ev3q"></p>
+</li>
+<li class="">
+<p>Chọn <strong>Refresh</strong> để xem trước các phát hiện đáp ứng tiêu chí.
+<img decoding="async" loading="lazy" alt="VPC" src="/October-Repo2/vi/assets/images/s20-4d1172ef3191856e3c91343baeeece81.png" width="1280" height="596" class="img_ev3q"></p>
+</li>
+</ol>
+<div class="theme-admonition theme-admonition-warning admonition_xJq3 alert alert--warning"><div class="admonitionHeading_Gvgb"><span class="admonitionIcon_Rf37"><svg viewBox="0 0 16 16"><path fill-rule="evenodd" d="M8.893 1.5c-.183-.31-.52-.5-.887-.5s-.703.19-.886.5L.138 13.499a.98.98 0 0 0 0 1.001c.193.31.53.501.886.501h13.964c.367 0 .704-.19.877-.5a1.03 1.03 0 0 0 .01-1.002L8.893 1.5zm.133 11.497H6.987v-2.003h2.039v2.003zm0-3.004H6.987V5.987h2.039v4.006z"></path></svg></span>cảnh báo</div><div class="admonitionContent_BuS1"><p><strong>Lưu ý cho độc giả</strong>:  Do hạn chế trong Workshop Studio, bạn chỉ có một tài khoản, vì vậy quy tắc tự động hóa này sẽ áp dụng cho tất cả các phát hiện của bạn. Tuy nhiên, trong kiến trúc nhiều tài khoản mà bạn đã thiết lập quản trị phân quyền qua AWS Organization, bạn sẽ có thể làm theo hướng dẫn tương tự và xác định một hoặc nhiều tài khoản, chọn lọc, là môi trường sản xuất.</p></div></div>
+<ol start="21">
+<li class="">
+<p>Cuộn xuống phần <strong>Automated</strong> action. Đối với <strong>Note</strong> nhập &quot;This finding is in a production account (identified via automation rule)&quot;.</p>
+</li>
+<li class="">
+<p>Chọn <strong>Add another key-value pair</strong>. Đối với <strong>Key</strong> nhập &quot;Environment&quot;. Đối với <strong>Value</strong> nhập &quot;Production&quot;.
+<img decoding="async" loading="lazy" alt="VPC" src="/October-Repo2/vi/assets/images/s22-d26d012b794daf4e480f6a04bc0855f7.png" width="1006" height="281" class="img_ev3q"></p>
+</li>
+<li class="">
+<p>Giữ các cài đặt mặc định khác và chọn <strong>Create rule</strong>.</p>
+</li>
+<li class="">
+<p>Nếu bạn muốn xem lại một rule bạn đã tạo, bạn có thể chọn <strong>Name</strong> của rule từ trang Automations . Chọn tên <strong>Tag Production findings</strong>.</p>
+</li>
+</ol>
+<p><img decoding="async" loading="lazy" alt="VPC" src="/October-Repo2/vi/assets/images/s24b-4db00cb3358b4610f06393c3a72a6e96.png" width="1280" height="579" class="img_ev3q">
+Một rule khác:
+<img decoding="async" loading="lazy" alt="VPC" src="/October-Repo2/vi/assets/images/s24a-e02e9761ad5272df12b383811d128141.png" width="1280" height="614" class="img_ev3q"></p>
+<h4 class="anchor anchorTargetStickyNavbar_Vzrq" id="tự-động-thêm-các-trường-do-người-dùng-định-nghĩa-vào-các-phát-hiện-phù-hợp-với-mục-tiêu-của-tổ-chức">Tự động thêm các trường do người dùng định nghĩa vào các phát hiện phù hợp với mục tiêu của tổ chức<a href="#tự-động-thêm-các-trường-do-người-dùng-định-nghĩa-vào-các-phát-hiện-phù-hợp-với-mục-tiêu-của-tổ-chức" class="hash-link" aria-label="Đường dẫn trực tiếp đến Tự động thêm các trường do người dùng định nghĩa vào các phát hiện phù hợp với mục tiêu của tổ chức" title="Đường dẫn trực tiếp đến Tự động thêm các trường do người dùng định nghĩa vào các phát hiện phù hợp với mục tiêu của tổ chức" translate="no">​</a></h4>
+<p>Tiếp theo, thiết lập tự động hóa tương tự như rule tự động hóa trước đó, nhưng thay vì thêm các trường do người dùng định nghĩa vào các phát hiện trong các tài khoản thuộc khâu sản xuất, ta sẽ thêm chúng vào các phát hiện đáp ứng tiêu chí của mục tiêu của tổ chức. Trong trường hợp này, mục tiêu của tổ chức sẽ là bảo mật các AWS và IAM cccount. Để thực hiện điều này, tiêu chí tự động hóa của bạn sẽ là các phát hiện từ các kiểm soát Security Hub cho&quot;Account&quot; và &quot;IAM&quot;.</p>
+<ol start="35">
+<li class="">
+<p>(Mục 35 là từ Workshop, không phải lỗi từ tác giả) Quay lại trang <strong>Automations</strong> trong Security Hub.</p>
+</li>
+<li class="">
+<p>Chọn <strong>Create rule</strong>.</p>
+</li>
+<li class="">
+<p>Chọn <strong>Create custom rule</strong>.</p>
+</li>
+<li class="">
+<p>Thay đổi <strong>Rule name</strong> thành &quot;Tag findings for security goal&quot;.</p>
+</li>
+<li class="">
+<p>Thay đổi <strong>Rule description</strong> thành &quot;Tag findings for security goal, secure IAM and accounts.&quot;.</p>
+</li>
+<li class="">
+<p>Chúng ta muốn tiêu chí của chúng ta phù hợp với tất cả các phát hiện cho các kiểm soát Security Hub về &quot;Account&quot; hoặc &quot;IAM&quot;. Dưới Criteria, chọn GeneratorId cho Key.</p>
+</li>
+<li class="">
+<p>Chọn <strong>PREFIX</strong> cho <strong>Operator</strong>. Bằng cách chọn &quot;PREFIX&quot; chúng ta không cần tiêu chí cho từng kiểm soát riêng lẻ. Nếu bạn đã bật &quot;Consolidated control findings&quot; (đây là trường hợp cho tài khoản này), bạn chỉ cần tìm 2 tiền tố ID kiểm soát.</p>
+</li>
+<li class="">
+<p>Đối với <strong>Value</strong>, nhập &quot;security-control/Account&quot;. Điều này sẽ phù hợp với bất kỳ phát hiện nào cho ID kiểm soát Security Hub bắt đầu bằng &quot;security-control/Account&quot;.</p>
+</li>
+<li class="">
+<p>Phía dưới ô nhập <strong>Value</strong>, chọn <strong>Add another value</strong>. Điều này sẽ tạo một Operator và Value thứ hai cho cùng một Key.</p>
+</li>
+<li class="">
+<p>Đối với <strong>Operator</strong> và <strong>Value</strong> thứ hai, nhập <strong>PREFIX</strong> và &quot;security-control/IAM&quot;, tương ứng.
+<img decoding="async" loading="lazy" alt="VPC" src="/October-Repo2/vi/assets/images/s44-e546518f14daaeb95446acc37788fba4.png" width="1280" height="702" class="img_ev3q"></p>
+</li>
+<li class="">
+<p>Chọn Refresh để xem trước các phát hiện phù hợp.</p>
+</li>
+</ol>
+<p><img decoding="async" loading="lazy" alt="VPC" src="/October-Repo2/vi/assets/images/s45-4d4bb567c3308d107a92b5e26cc9c174.png" width="1280" height="464" class="img_ev3q"></p>
+<ol start="46">
+<li class="">
+<p>Dưới Automated action, chọn <strong>Add another key-value pair</strong>. Đối với Key, nhập &quot;security-goal&quot;. Đối với <strong>Value</strong>, nhập &quot;account-and-iam&quot;.</p>
+</li>
+<li class="">
+<p>Giữ các cài đặt mặc định khác và chọn <strong>Create rule</strong>. Nhớ rằng, bạn có thể sử dụng các trường do người dùng định nghĩa để lọc các phát hiện và tạo ra các thông tin chi tiết trong Security Hub nếu bạn muốn theo dõi mục tiêu dễ dàng hơn ở cấp độ tổ chức và tài khoản.
+<img decoding="async" loading="lazy" alt="VPC" src="/October-Repo2/vi/assets/images/s47-2c685abf6334aa73c7ff57e388ee213d.png" width="1280" height="618" class="img_ev3q"></p>
+</li>
+</ol>
+<h4 class="anchor anchorTargetStickyNavbar_Vzrq" id="xem-xét-các-phát-hiện-được-cập-nhật-bởi-các-quy-tắc-tự-động-hóa">Xem xét các phát hiện được cập nhật bởi các quy tắc tự động hóa<a href="#xem-xét-các-phát-hiện-được-cập-nhật-bởi-các-quy-tắc-tự-động-hóa" class="hash-link" aria-label="Đường dẫn trực tiếp đến Xem xét các phát hiện được cập nhật bởi các quy tắc tự động hóa" title="Đường dẫn trực tiếp đến Xem xét các phát hiện được cập nhật bởi các quy tắc tự động hóa" translate="no">​</a></h4>
+<ol start="48">
+<li class="">
+<p>Điều hướng đến trang <strong>Findings</strong> trong Security Hub.</p>
+</li>
+<li class="">
+<p>Tìm một phát hiện có biểu tượng ghi chú bên cạnh thời gian Updated.</p>
+</li>
+<li class="">
+<p>Nhấn tiêu đề của một phát hiện có biểu tượng ghi chú bên cạnh thời gian Updated để mở chi tiết phát hiện.
+<img decoding="async" loading="lazy" alt="VPC" src="/October-Repo2/vi/assets/images/s50-942918a3caed584a601485323dfa12ca.png" width="1280" height="366" class="img_ev3q"></p>
+</li>
+<li class="">
+<p>Mở rộng phần <strong>Notes</strong> để xem ghi chú được tạo bởi quy tắc tự động hóa.</p>
+</li>
+<li class="">
+<p>Chọn tab <strong>History</strong> ở đầu chi tiết phát hiện. Bạn có thể xem dấu thời gian về thời điểm và cách phát hiện được cập nhật bởi quy tắc tự động hóa.
+<img decoding="async" loading="lazy" alt="VPC" src="/October-Repo2/vi/assets/images/s52-d730df670fa501a82059ecca8fb97914.png" width="1280" height="426" class="img_ev3q"></p>
+</li>
+</ol>
+<p>Xem một phát hiện khác (sau 5 phút):
+<img decoding="async" loading="lazy" alt="VPC" src="/October-Repo2/vi/assets/images/s52b-0cebdd15f9e7ac13d1ffb37a0c89281f.png" width="1280" height="460" class="img_ev3q"></p>
+<p>Xem toàn bộ lịch sử:
+<img decoding="async" loading="lazy" alt="VPC" src="/October-Repo2/vi/assets/images/s52d-3fd02f6cf6c4940961ac6daa17be5af9.png" width="333" height="720" class="img_ev3q"></p>
+<p>Sau 3 phút nữa, ghi chú được cập nhật:
+<img decoding="async" loading="lazy" alt="VPC" src="/October-Repo2/vi/assets/images/s52c-660017c5648d6a23ca8c76a9957366a1.png" width="1280" height="534" class="img_ev3q"></p></div><footer class="theme-doc-footer docusaurus-mt-lg"><div class="row margin-top--sm theme-doc-footer-edit-meta-row"><div class="col noPrint_WFHX"><a href="https://github.com/khanhquoc4114/October-Repo2/tree/main/packages/create-docusaurus/templates/shared/docs/4/4.1.md" target="_blank" rel="noopener noreferrer" class="theme-edit-this-page"><svg fill="currentColor" height="20" width="20" viewBox="0 0 40 40" class="iconEdit_Z9Sw" aria-hidden="true"><g><path d="m34.5 11.7l-3 3.1-6.3-6.3 3.1-3q0.5-0.5 1.2-0.5t1.1 0.5l3.9 3.9q0.5 0.4 0.5 1.1t-0.5 1.2z m-29.5 17.1l18.4-18.5 6.3 6.3-18.4 18.4h-6.3v-6.2z"></path></g></svg>Sửa trang này</a></div><div class="col lastUpdated_JAkA"></div></div></footer></article><nav class="docusaurus-mt-lg pagination-nav" aria-label="Trang tài liệu"><a class="pagination-nav__link pagination-nav__link--prev" href="/October-Repo2/vi/docs/4/"><div class="pagination-nav__sublabel">Trước</div><div class="pagination-nav__label">4. Quản lý và Ưu tiên các phát hiện bảo mật</div></a><a class="pagination-nav__link pagination-nav__link--next" href="/October-Repo2/vi/docs/4/4.2"><div class="pagination-nav__sublabel">Kế tiếp</div><div class="pagination-nav__label">4.2. Tự động ẩn các phát hiện bảo mật với quy mô lớn</div></a></nav></div></div><div class="col col--3"><div class="tableOfContents_bqdL thin-scrollbar theme-doc-toc-desktop"></div></div></div></div></main></div></div></div><footer class="theme-layout-footer footer footer--dark"><div class="container container-fluid"><div class="footer__bottom text--center"><div class="footer__copyright">Built with ❤️ at AWS. <br> Copyright © 2026 My Project, Inc. Built with Docusaurus.</div></div></div></footer></div>
+</body>
+</html>

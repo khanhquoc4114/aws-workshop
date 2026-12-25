@@ -1,0 +1,1 @@
+"use strict";(globalThis.webpackChunkdocusaurus=globalThis.webpackChunkdocusaurus||[]).push([[1903],{1912(o){o.exports=JSON.parse('{"blogBasePath":"/October-Repo2/vi/blog","blogTitle":"Blog","authorsListPath":"/October-Repo2/vi/blog/authors"}')}}]);
