@@ -1,0 +1,1 @@
+"use strict";(globalThis.webpackChunkdocusaurus=globalThis.webpackChunkdocusaurus||[]).push([[1903],{1912(s){s.exports=JSON.parse('{"blogBasePath":"/aws-workshop/blog","blogTitle":"Blog","authorsListPath":"/aws-workshop/blog/authors"}')}}]);
