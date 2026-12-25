@@ -14,10 +14,10 @@ const config: Config = {
   },
 
   url: 'https://khanhquoc4114.github.io/',
-  baseUrl: '/October-Repo2/',
+  baseUrl: '/aws-workshop/',
 
   organizationName: 'khanhquoc4114',
-  projectName: 'October-Repo2',
+  projectName: 'aws-workshop',
 
   onBrokenLinks: 'throw',
 
@@ -39,7 +39,7 @@ const config: Config = {
           // Please change this to your repo.
           // Remove this to remove the "edit this page" links.
           editUrl:
-            'https://github.com/khanhquoc4114/October-Repo2/tree/main/packages/create-docusaurus/templates/shared/',
+            'https://github.com/khanhquoc4114/aws-workshop/tree/main/packages/create-docusaurus/templates/shared/',
         },
         blog: {
           showReadingTime: true,
@@ -50,7 +50,7 @@ const config: Config = {
           // Please change this to your repo.
           // Remove this to remove the "edit this page" links.
           editUrl:
-            'https://github.com/khanhquoc4114/October-Repo2/tree/main/packages/create-docusaurus/templates/shared/',
+            'https://github.com/khanhquoc4114/aws-workshop/tree/main/packages/create-docusaurus/templates/shared/',
           // Useful options to enforce blogging best practices
           onInlineTags: 'warn',
           onInlineAuthors: 'warn',
@@ -86,7 +86,7 @@ const config: Config = {
         {to: '/contributor', label: 'Contributors', position: 'left'},
         {type: 'localeDropdown', position: 'right'},
         {
-          href: 'https://github.com/khanhquoc4114/October-Repo2',
+          href: 'https://github.com/khanhquoc4114/aws-workshop',
           label: 'GitHub',
           position: 'right',
         },
@@ -130,7 +130,7 @@ const config: Config = {
       //       },
       //       {
       //         label: 'GitHub',
-      //         href: 'https://github.com/khanhquoc4114/October-Repo2',
+      //         href: 'https://github.com/khanhquoc4114/aws-workshop',
       //       },
       //     ],
       //   },
