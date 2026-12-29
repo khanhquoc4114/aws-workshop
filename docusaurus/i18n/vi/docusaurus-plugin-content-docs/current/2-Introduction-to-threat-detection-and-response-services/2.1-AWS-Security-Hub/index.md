@@ -6,13 +6,13 @@ sidebar_position: 1
 
 ![Security Hub workflow](@site/docs/img/2/2.1-AWS-Security-Hub/s0.png) 
 
-Security Hub là dịch vụ quản lý tình trạng bảo mật đám mây bằng cách liên tục thực hiện các kiểm tra thực hành bảo mật tốt nhất tự động và tổng hợp các phát hiện bảo mật từ AWS và các dịch vụ của bên thứ ba để cho phép phản hồi tự động.
+Security Hub là dịch vụ quản lý tình trạng bảo mật đám mây. Dịch vụ này liên tục chạy các kiểm tra tự động theo thực hành bảo mật tốt nhất, đồng thời tổng hợp phát hiện bảo mật từ AWS và các dịch vụ bên thứ ba, làm cơ sở để ứng phó tự động.
 
-- Kiểm tra thực hành tốt nhất liên tục, tự động
-- Tiêu chuẩn AWS Foundational Security Best Practices (FSBP), CIS và nhiều hơn nữa 
-- Triển khai đơn giản, có thể mở rộng lên đến 10.000 tài khoản
-- Tổng hợp các phát hiện của dịch vụ AWS và bên thứ ba trên các tài khoản và Khu vực
-- Phản hồi tự động và các hành động làm giàu
+- Tự động kiểm tra liên tục theo các thực hành tốt nhất
+- Hỗ trợ tiêu chuẩn AWS Foundational Security Best Practices (FSBP), CIS và nhiều tiêu chuẩn khác 
+- Dễ triển khai, mở rộng được đến 10.000 tài khoản
+- Gom các phát hiện từ dịch vụ AWS và bên thứ ba trên nhiều tài khoản và Khu vực
+- Tự động ứng phó và làm giàu dữ liệu
 
 ### Nội dung
   - [Security Hub - Tổng quan](./2.1.1-Security-Hub-Overview.md)

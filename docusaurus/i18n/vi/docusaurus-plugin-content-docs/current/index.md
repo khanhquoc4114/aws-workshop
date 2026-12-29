@@ -8,13 +8,13 @@ slug: /
 # Phát hiện và Ứng phó Mối đe dọa
 
 ### Tổng quan
-Workshop này được thiết kế để cung cấp cho bạn một cái nhìn tổng quan về các dịch vụ phát hiện và ứng phó mối đe dọa trên AWS, sau đó đi sâu vào các tình huống sử dụng thực tế, các phương pháp tốt nhất, và những kịch bản cụ thể. Workshop sẽ khởi đầu bằng phần giới thiệu tổng quan về các dịch vụ, tiếp đến là các chủ đề nâng cao về phát hiện và ứng phó mối đe dọa với các mô-đun tập trung vào giải pháp đa dịch vụ, tích hợp hệ thống, điều phối tùy chỉnh, và xử lý các tình huống đe dọa cụ thể. Tất cả các nội dung này được thiết kế nhằm trang bị cho bạn kiến thức và kỹ năng để quản lý và vận hành hệ thống một cách an toàn và hiệu quả hơn trên nền tảng AWS.
+Workshop này giới thiệu tổng quan các dịch vụ phát hiện và ứng phó mối đe dọa trên AWS, rồi đi sâu vào tình huống sử dụng thực tế, các phương pháp tốt nhất và những kịch bản cụ thể. Sau phần giới thiệu dịch vụ là các chủ đề nâng cao về phát hiện và ứng phó mối đe dọa, chia thành các mô-đun về giải pháp đa dịch vụ, tích hợp hệ thống, điều phối tùy chỉnh và xử lý từng tình huống đe dọa cụ thể. Qua đó, bạn có thêm kiến thức và kỹ năng để quản lý, vận hành hệ thống trên AWS an toàn và hiệu quả hơn.
 
 
 :::warning
 
 
-Hầu hết tài nguyên trong workshop này được tạo từ các tài khoản AWS workshop (bao gồm việc setup các EC2 instance), ngoại trừ phần 5.3, nơi bạn có thể tìm hiểu sâu hơn về "Automated Security Response" AWS Solution cùng mình. Bạn có thể tham gia workshop này bằng cách đăng ký tham dự AWS Activation Day "Threat Detection & Response" tại https://awsactivationdays.splashthat.com/.
+Phần lớn tài nguyên trong workshop này nằm trên các tài khoản AWS workshop (kể cả việc setup các EC2 instance). Riêng phần 5.3 là nơi bạn có thể cùng mình tìm hiểu kỹ hơn về "Automated Security Response" AWS Solution. Để tham gia workshop, bạn hãy đăng ký sự kiện AWS Activation Day "Threat Detection & Response" tại https://awsactivationdays.splashthat.com/.
 
 
 :::

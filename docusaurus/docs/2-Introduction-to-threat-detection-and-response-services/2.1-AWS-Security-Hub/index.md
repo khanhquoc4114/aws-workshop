@@ -7,13 +7,13 @@ sidebar_position: 1
 ![Security Hub workflow](@site/docs/img/2/2.1-AWS-Security-Hub/s0.png) 
 
 
-Security Hub is a cloud security posture management service that continually performs automated security best practice checks and seamlessly aggregates security findings from AWS and third-party services to enable automated response.
+Security Hub is a cloud security posture management service. It continually runs automated checks against security best practices and aggregates security findings from AWS and third-party services, which makes automated response possible.
 
-- Automated, continuous best practice checks
-- AWS Foundational Security Best Practices (FSBP) standard, CIS, and more
-- Simple deployment, scalable up to 10K accounts
-- AWS and 3rd-party services findings aggregation across accounts and Regions
-- Automated response, and enrichment actions
+- Continuous, automated checks against best practices
+- Standards including AWS Foundational Security Best Practices (FSBP), CIS, and more
+- Easy to deploy and scalable up to 10K accounts
+- Aggregation of findings from AWS and 3rd-party services across accounts and Regions
+- Automated response and enrichment actions
 
 ### Content
   - [Security Hub - Overview](./2.1.1-Security-Hub-Overview.md)

@@ -4,7 +4,7 @@ sidebar_label: "1. Workshop Instructions"
 sidebar_position: 1
 ---
 
-This workshop is designed to give you an introduction and then take you deeper into AWS threat detection and response services use cases, best practices, and specific scenarios. This workshop starts with an introduction to services and then focuses on advanced topics of threat detection and response with modules focusing on multi-service solutions, integrations, custom orchestration examples, and examples of responding to specific detections. All of this is designed to prepare you and help you operate more securely on AWS.
+This workshop introduces the AWS threat detection and response services, then goes deeper into their use cases, best practices, and specific scenarios. After the introductory part, the modules move on to advanced threat detection and response topics: multi-service solutions, integrations, custom orchestration examples, and examples of how to respond to specific detections. Everything here is meant to prepare you for, and help you with, operating more securely on AWS.
 
 ### Available labs
 

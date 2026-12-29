@@ -4,7 +4,7 @@ sidebar_label: "1. Giới thiệu workshop"
 sidebar_position: 1
 ---
 
-Workshop này được thiết kế để cung cấp cho bạn một cái nhìn tổng quan về các dịch vụ phát hiện và ứng phó mối đe dọa trên AWS, sau đó đi sâu vào các tình huống sử dụng thực tế, các phương pháp tốt nhất, và những kịch bản cụ thể. Workshop sẽ khởi đầu bằng phần giới thiệu tổng quan về các dịch vụ, tiếp đến là các chủ đề nâng cao về phát hiện và ứng phó mối đe dọa với các mô-đun tập trung vào giải pháp đa dịch vụ, tích hợp hệ thống, điều phối tùy chỉnh, và xử lý các tình huống đe dọa cụ thể. Tất cả các nội dung này được thiết kế nhằm trang bị cho bạn kiến thức và kỹ năng để quản lý và vận hành hệ thống một cách an toàn và hiệu quả hơn trên nền tảng AWS.
+Workshop này giới thiệu tổng quan các dịch vụ phát hiện và ứng phó mối đe dọa trên AWS, rồi đi sâu vào tình huống sử dụng thực tế, các phương pháp tốt nhất và những kịch bản cụ thể. Sau phần giới thiệu dịch vụ là các chủ đề nâng cao về phát hiện và ứng phó mối đe dọa, chia thành các mô-đun về giải pháp đa dịch vụ, tích hợp hệ thống, điều phối tùy chỉnh và xử lý từng tình huống đe dọa cụ thể. Qua đó, bạn có thêm kiến thức và kỹ năng để quản lý, vận hành hệ thống trên AWS an toàn và hiệu quả hơn.
 
   
 ### Các bài lab
