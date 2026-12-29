@@ -1,9 +1,12 @@
 import React from 'react';
 import Layout from '@theme/Layout';
+import useBaseUrl from '@docusaurus/useBaseUrl';
 
 export default function Contributors() {
+  const avatarPlaceholder = useBaseUrl('/img/avatar-placeholder.svg');
   const contributors = [
-    // {name: '', role: '', avatar: ''},
+    {name: 'Phạm Nguyễn Hải Anh', role: 'Cloud Consultant', avatar: avatarPlaceholder},
+    {name: 'Nguyễn Đặng Khánh Quốc', role: 'Cloud Engineer', avatar: avatarPlaceholder},
   ];
 
   return (
@@ -32,7 +35,7 @@ export default function Contributors() {
                   key={index}
                   style={{
                     borderBottom: '1px solid #ddd',
-                    backgroundColor: index % 2 === 0 ? '#f9f9f9' : 'white',
+                    backgroundColor: index % 2 === 0 ? 'var(--ifm-table-stripe-background)' : 'transparent',
                   }}>
                   <td style={{ padding: '1rem' }}>
                     <img
@@ -44,7 +47,7 @@ export default function Contributors() {
                   <td style={{ padding: '1rem', fontWeight: 'bold' }}>
                     {contributor.name}
                   </td>
-                  <td style={{ padding: '1rem', color: '#666' }}>
+                  <td style={{ padding: '1rem', color: 'var(--ifm-color-emphasis-700)' }}>
                     {contributor.role}
                   </td>
                 </tr>
