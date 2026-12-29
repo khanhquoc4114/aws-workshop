@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="generator" content="Docusaurus v3.9.2">
 <title data-rh="true">Tập trung các phát hiện từ các dịch vụ bảo mật AWS | Threat Detection &amp; Response Workshop</title><meta data-rh="true" name="viewport" content="width=device-width,initial-scale=1"><meta data-rh="true" name="twitter:card" content="summary_large_image"><meta data-rh="true" property="og:image" content="https://khanhquoc4114.github.io/aws-workshop/vi/img/aws-logo.png"><meta data-rh="true" name="twitter:image" content="https://khanhquoc4114.github.io/aws-workshop/vi/img/aws-logo.png"><meta data-rh="true" property="og:url" content="https://khanhquoc4114.github.io/aws-workshop/vi/docs/3/3.1"><meta data-rh="true" property="og:locale" content="vi"><meta data-rh="true" property="og:locale:alternate" content="en"><meta data-rh="true" name="docusaurus_locale" content="vi"><meta data-rh="true" name="docsearch:language" content="vi"><meta data-rh="true" name="docusaurus_version" content="current"><meta data-rh="true" name="docusaurus_tag" content="docs-default-current"><meta data-rh="true" name="docsearch:version" content="current"><meta data-rh="true" name="docsearch:docusaurus_tag" content="docs-default-current"><meta data-rh="true" property="og:title" content="Tập trung các phát hiện từ các dịch vụ bảo mật AWS | Threat Detection &amp; Response Workshop"><meta data-rh="true" name="description" content="Khi các dịch vụ bảo mật AWS trong môi trường của bạn đã được bật, Security Hub tự động thu thập phát hiện từ chúng và hợp nhất về một chỗ: phát hiện xâm nhập từ Amazon GuardDuty, kết quả quét lỗ hổng từ Amazon Inspector, phát hiện về bucket policy của Amazon Simple Storage Service (Amazon S3) từ Amazon Macie, tài nguyên công khai và tài nguyên truy cập chéo tài khoản từ IAM Access Analyzer, cùng các tài nguyên thiếu sự bảo vệ từ AWS Firewall Manager."><meta data-rh="true" property="og:description" content="Khi các dịch vụ bảo mật AWS trong môi trường của bạn đã được bật, Security Hub tự động thu thập phát hiện từ chúng và hợp nhất về một chỗ: phát hiện xâm nhập từ Amazon GuardDuty, kết quả quét lỗ hổng từ Amazon Inspector, phát hiện về bucket policy của Amazon Simple Storage Service (Amazon S3) từ Amazon Macie, tài nguyên công khai và tài nguyên truy cập chéo tài khoản từ IAM Access Analyzer, cùng các tài nguyên thiếu sự bảo vệ từ AWS Firewall Manager."><link data-rh="true" rel="icon" href="/aws-workshop/vi/img/aws-logo.ico"><link data-rh="true" rel="canonical" href="https://khanhquoc4114.github.io/aws-workshop/vi/docs/3/3.1"><link data-rh="true" rel="alternate" href="https://khanhquoc4114.github.io/aws-workshop/docs/3/3.1" hreflang="en"><link data-rh="true" rel="alternate" href="https://khanhquoc4114.github.io/aws-workshop/vi/docs/3/3.1" hreflang="vi"><link data-rh="true" rel="alternate" href="https://khanhquoc4114.github.io/aws-workshop/docs/3/3.1" hreflang="x-default"><script data-rh="true" type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"3. Tích hợp Dịch vụ AWS và Giải pháp Đối tác","item":"https://khanhquoc4114.github.io/aws-workshop/vi/docs/3/"},{"@type":"ListItem","position":2,"name":"3.1. Tập trung các phát hiện từ các dịch vụ bảo mật AWS","item":"https://khanhquoc4114.github.io/aws-workshop/vi/docs/3/3.1"}]}</script><link rel="stylesheet" href="/aws-workshop/vi/assets/css/styles.2fc93bf0.css">
-<script src="/aws-workshop/vi/assets/js/runtime~main.839cf7da.js" defer="defer"></script>
+<script src="/aws-workshop/vi/assets/js/runtime~main.1bf55431.js" defer="defer"></script>
 <script src="/aws-workshop/vi/assets/js/main.ce97cc16.js" defer="defer"></script>
 </head>
 <body class="navigation-with-keyboard">
@@ -54,7 +54,7 @@ Bạn sẽ thấy nhiều tích hợp đã tự động bật sẵn, trong đó 
 <p>Danh sách phát hiện trong Security Hub rất dài. Hãy thêm một bộ lọc để chỉ giữ lại những phát hiện có mức độ nghiêm trọng cao từ GuardDuty, dịch vụ phát hiện mối đe dọa. Trong thanh tìm kiếm, chọn Add filters.</p>
 </li>
 <li class="">
-<p>Chọn Severity label trong menu thả xuống rồi nhập HIGH. Giá trị này phải viết hoa. Chọn Apply.
+<p>Chọn Severity label trong menu thả xuống, chọn is rồi nhập HIGH. Giá trị này phải viết hoa. Chọn Apply.
 <img decoding="async" loading="lazy" alt="VPC" src="/aws-workshop/vi/assets/images/s10a-ca0b5dfff4e69acad94c77d1f0394b68.png" width="573" height="461" class="img_ev3q">
 Kết quả:
 <img decoding="async" loading="lazy" alt="VPC" src="/aws-workshop/vi/assets/images/s10b-35ea3ad66a3d1237327b76fc2f320821.png" width="1280" height="589" class="img_ev3q">
@@ -62,7 +62,7 @@ Chọn một phát hiện bất kỳ để xem chi tiết hơn.
 <img decoding="async" loading="lazy" alt="VPC" src="/aws-workshop/vi/assets/images/s10c-324865d8ee4523bcb5880d9044d60813.png" width="420" height="720" class="img_ev3q"></p>
 </li>
 <li class="">
-<p>Trong thanh tìm kiếm, chọn lại Add filters. Lần này, chọn Product name rồi nhập GuardDuty. Chọn Apply.</p>
+<p>Trong thanh tìm kiếm, chọn lại Add filters. Lần này, chọn Product name, chọn is rồi nhập GuardDuty. Chọn Apply.</p>
 </li>
 <li class="">
 <p>Chọn tiêu đề của một phát hiện bất kỳ để mở bảng chi tiết. Mở rộng tất cả các phần và dành vài phút đọc thông tin trong đó: mô tả, liên kết đến hướng dẫn khắc phục, thông tin về tài nguyên và nhiều nội dung khác.</p>
@@ -81,13 +81,13 @@ Chọn một phát hiện bất kỳ để xem chi tiết hơn.
 <p>Chọn dấu X ở góc trên bên phải để đóng phần chi tiết, nhưng đừng rời khỏi trang phát hiện.</p>
 </li>
 <li class="">
-<p>Tiếp theo, hãy tìm xem tài nguyên nào trong môi trường của chúng ta sinh ra nhiều phát hiện nhất. Xóa tất cả bộ lọc, sau đó thêm một bộ lọc mới: chọn Resource type rồi nhập AwsAccount. Chọn Apply.
+<p>Tiếp theo, hãy tìm xem tài nguyên nào trong môi trường của chúng ta sinh ra nhiều phát hiện nhất. Xóa tất cả bộ lọc, sau đó thêm một bộ lọc mới: chọn Resource type, chọn is not rồi nhập AwsAccount. Chọn Apply.
 <img decoding="async" loading="lazy" alt="VPC" src="/aws-workshop/vi/assets/images/s17a-8c7442d3662e84be1b5d3c2ad552e097.png" width="809" height="231" class="img_ev3q">
 Kết quả:
 <img decoding="async" loading="lazy" alt="VPC" src="/aws-workshop/vi/assets/images/s17b-f260e56058d26a2ded4cf1e7f3a9a768.png" width="1280" height="227" class="img_ev3q"></p>
 </li>
 <li class="">
-<p>Thêm một bộ lọc nữa: chọn Record state rồi nhập ACTIVE. Chọn Apply.
+<p>Thêm một bộ lọc nữa: chọn Record state, chọn is rồi nhập ACTIVE. Chọn Apply.
 <img decoding="async" loading="lazy" alt="VPC" src="/aws-workshop/vi/assets/images/s18-79b15fc188f8d7ce240b660bb3487b53.png" width="545" height="220" class="img_ev3q"></p>
 </li>
 <li class="">

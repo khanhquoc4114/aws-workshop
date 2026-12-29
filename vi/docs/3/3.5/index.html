@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="generator" content="Docusaurus v3.9.2">
 <title data-rh="true">Xây dựng riêng giải pháp tích hợp Security Hub | Threat Detection &amp; Response Workshop</title><meta data-rh="true" name="viewport" content="width=device-width,initial-scale=1"><meta data-rh="true" name="twitter:card" content="summary_large_image"><meta data-rh="true" property="og:image" content="https://khanhquoc4114.github.io/aws-workshop/vi/img/aws-logo.png"><meta data-rh="true" name="twitter:image" content="https://khanhquoc4114.github.io/aws-workshop/vi/img/aws-logo.png"><meta data-rh="true" property="og:url" content="https://khanhquoc4114.github.io/aws-workshop/vi/docs/3/3.5"><meta data-rh="true" property="og:locale" content="vi"><meta data-rh="true" property="og:locale:alternate" content="en"><meta data-rh="true" name="docusaurus_locale" content="vi"><meta data-rh="true" name="docsearch:language" content="vi"><meta data-rh="true" name="docusaurus_version" content="current"><meta data-rh="true" name="docusaurus_tag" content="docs-default-current"><meta data-rh="true" name="docsearch:version" content="current"><meta data-rh="true" name="docsearch:docusaurus_tag" content="docs-default-current"><meta data-rh="true" property="og:title" content="Xây dựng riêng giải pháp tích hợp Security Hub | Threat Detection &amp; Response Workshop"><meta data-rh="true" name="description" content="Ở mô-đun này, bạn sẽ tự xây dựng một giải pháp để đưa phát hiện từ Security Hub vào một kênh Slack. Cụ thể, bạn thiết lập một hành động tùy chỉnh gửi chi tiết của phát hiện trong Security Hub đến một hàm Lambda (qua EventBridge); hàm này định dạng tin nhắn rồi đăng vào kênh cảnh báo bảo mật trên Slack. Sau khi thiết lập xong, các phát hiện sẽ đi từ trái sang phải theo sơ đồ dưới đây."><meta data-rh="true" property="og:description" content="Ở mô-đun này, bạn sẽ tự xây dựng một giải pháp để đưa phát hiện từ Security Hub vào một kênh Slack. Cụ thể, bạn thiết lập một hành động tùy chỉnh gửi chi tiết của phát hiện trong Security Hub đến một hàm Lambda (qua EventBridge); hàm này định dạng tin nhắn rồi đăng vào kênh cảnh báo bảo mật trên Slack. Sau khi thiết lập xong, các phát hiện sẽ đi từ trái sang phải theo sơ đồ dưới đây."><link data-rh="true" rel="icon" href="/aws-workshop/vi/img/aws-logo.ico"><link data-rh="true" rel="canonical" href="https://khanhquoc4114.github.io/aws-workshop/vi/docs/3/3.5"><link data-rh="true" rel="alternate" href="https://khanhquoc4114.github.io/aws-workshop/docs/3/3.5" hreflang="en"><link data-rh="true" rel="alternate" href="https://khanhquoc4114.github.io/aws-workshop/vi/docs/3/3.5" hreflang="vi"><link data-rh="true" rel="alternate" href="https://khanhquoc4114.github.io/aws-workshop/docs/3/3.5" hreflang="x-default"><script data-rh="true" type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"3. Tích hợp Dịch vụ AWS và Giải pháp Đối tác","item":"https://khanhquoc4114.github.io/aws-workshop/vi/docs/3/"},{"@type":"ListItem","position":2,"name":"3.5. Xây dựng riêng giải pháp tích hợp Security Hub","item":"https://khanhquoc4114.github.io/aws-workshop/vi/docs/3/3.5"}]}</script><link rel="stylesheet" href="/aws-workshop/vi/assets/css/styles.2fc93bf0.css">
-<script src="/aws-workshop/vi/assets/js/runtime~main.839cf7da.js" defer="defer"></script>
+<script src="/aws-workshop/vi/assets/js/runtime~main.1bf55431.js" defer="defer"></script>
 <script src="/aws-workshop/vi/assets/js/main.ce97cc16.js" defer="defer"></script>
 </head>
 <body class="navigation-with-keyboard">
@@ -122,7 +122,7 @@ Kết quả:
 <li class="">Vào bảng điều khiển Lambda và mở trang Functions.</li>
 </ol>
 <p><img decoding="async" loading="lazy" alt="VPC" src="/aws-workshop/vi/assets/images/s30-7cf7e371d6cee024336736a17e3f0a2f.png" width="1183" height="520" class="img_ev3q"></p>
-<ol>
+<ol start="31">
 <li class="">
 <p>Chọn tên function security-hub-to-slack để mở nó.</p>
 </li>
@@ -131,7 +131,7 @@ Kết quả:
 </li>
 </ol>
 <p><img decoding="async" loading="lazy" alt="VPC" src="/aws-workshop/vi/assets/images/s32-1288190f490b4a787f74ec72bcac5329.png" width="783" height="349" class="img_ev3q"></p>
-<ol>
+<ol start="33">
 <li class="">Chọn nút <strong>Edit</strong>. Nhập &quot;security-hub-alerts&quot; cho slackChannel. Với webHookUrl, nhập webhook bạn đã sao chép ở phần trước của mô-đun này.</li>
 </ol>
 <p><img decoding="async" loading="lazy" alt="VPC" src="/aws-workshop/vi/assets/images/s33-f1eeaa0d7c0c66175b4cd451442e47aa.png" width="780" height="516" class="img_ev3q"></p>

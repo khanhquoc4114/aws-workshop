@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="generator" content="Docusaurus v3.9.2">
 <title data-rh="true">Tích hợp Amazon Inspector vào quy trình CI/CD | Threat Detection &amp; Response Workshop</title><meta data-rh="true" name="viewport" content="width=device-width,initial-scale=1"><meta data-rh="true" name="twitter:card" content="summary_large_image"><meta data-rh="true" property="og:image" content="https://khanhquoc4114.github.io/aws-workshop/vi/img/aws-logo.png"><meta data-rh="true" name="twitter:image" content="https://khanhquoc4114.github.io/aws-workshop/vi/img/aws-logo.png"><meta data-rh="true" property="og:url" content="https://khanhquoc4114.github.io/aws-workshop/vi/docs/7/7.3"><meta data-rh="true" property="og:locale" content="vi"><meta data-rh="true" property="og:locale:alternate" content="en"><meta data-rh="true" name="docusaurus_locale" content="vi"><meta data-rh="true" name="docsearch:language" content="vi"><meta data-rh="true" name="docusaurus_version" content="current"><meta data-rh="true" name="docusaurus_tag" content="docs-default-current"><meta data-rh="true" name="docsearch:version" content="current"><meta data-rh="true" name="docsearch:docusaurus_tag" content="docs-default-current"><meta data-rh="true" property="og:title" content="Tích hợp Amazon Inspector vào quy trình CI/CD | Threat Detection &amp; Response Workshop"><meta data-rh="true" name="description" content="Mô-đun này hướng dẫn bạn đưa bước quét container image của Amazon Inspector trực tiếp vào quy trình CI/CD để tìm lỗ hổng phần mềm và xuất báo cáo khi build xong. Nhờ tính năng này, khách hàng có thể điều tra và khắc phục rủi ro trước khi triển khai."><meta data-rh="true" property="og:description" content="Mô-đun này hướng dẫn bạn đưa bước quét container image của Amazon Inspector trực tiếp vào quy trình CI/CD để tìm lỗ hổng phần mềm và xuất báo cáo khi build xong. Nhờ tính năng này, khách hàng có thể điều tra và khắc phục rủi ro trước khi triển khai."><link data-rh="true" rel="icon" href="/aws-workshop/vi/img/aws-logo.ico"><link data-rh="true" rel="canonical" href="https://khanhquoc4114.github.io/aws-workshop/vi/docs/7/7.3"><link data-rh="true" rel="alternate" href="https://khanhquoc4114.github.io/aws-workshop/docs/7/7.3" hreflang="en"><link data-rh="true" rel="alternate" href="https://khanhquoc4114.github.io/aws-workshop/vi/docs/7/7.3" hreflang="vi"><link data-rh="true" rel="alternate" href="https://khanhquoc4114.github.io/aws-workshop/docs/7/7.3" hreflang="x-default"><script data-rh="true" type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"7. Quản lý Lỗ hổng Phần mềm","item":"https://khanhquoc4114.github.io/aws-workshop/vi/docs/7/"},{"@type":"ListItem","position":2,"name":"7.3. Tích hợp Amazon Inspector vào quy trình CI/CD","item":"https://khanhquoc4114.github.io/aws-workshop/vi/docs/7/7.3"}]}</script><link rel="stylesheet" href="/aws-workshop/vi/assets/css/styles.2fc93bf0.css">
-<script src="/aws-workshop/vi/assets/js/runtime~main.839cf7da.js" defer="defer"></script>
+<script src="/aws-workshop/vi/assets/js/runtime~main.1bf55431.js" defer="defer"></script>
 <script src="/aws-workshop/vi/assets/js/main.ce97cc16.js" defer="defer"></script>
 </head>
 <body class="navigation-with-keyboard">
@@ -32,11 +32,11 @@
 </li>
 <li class="">
 <p>Tải repo của Jenkins về.
-<code>sudo wget -O /etc/yum.repos.d/jenkins.repo https://pkg.jenkins.io/redhat-stable/jenkins.repo</code></p>
+<code>sudo wget -O /etc/yum.repos.d/jenkins.repo https://pkg.jenkins.io/rpm-stable/jenkins.repo</code></p>
 </li>
 <li class="">
 <p>Import tệp khóa của Jenkins để có thể cài đặt.
-<code>sudo rpm --import https://pkg.jenkins.io/redhat-stable/jenkins.io-2023.key</code></p>
+<code>sudo rpm --import https://pkg.jenkins.io/rpm-stable/jenkins.io-2026.key</code></p>
 </li>
 <li class="">
 <p>Nâng cấp các thành phần của Jenkins, nếu có.
@@ -44,7 +44,7 @@
 </li>
 <li class="">
 <p>Cài đặt Java.
-<code>sudo yum install java-11-amazon-corretto -y</code></p>
+<code>sudo yum install java-21-amazon-corretto -y</code></p>
 </li>
 <li class="">
 <p>Cài đặt Jenkins.
@@ -150,7 +150,7 @@
 </li>
 </ol>
 <p><img decoding="async" loading="lazy" alt="VPC" src="/aws-workshop/vi/assets/images/s37-97df27233cad934a2c35726ca8f31228.png" width="1198" height="720" class="img_ev3q"></p>
-<div class="theme-admonition theme-admonition-tip admonition_xJq3 alert alert--success"><div class="admonitionHeading_Gvgb"><span class="admonitionIcon_Rf37"><svg viewBox="0 0 12 16"><path fill-rule="evenodd" d="M6.5 0C3.48 0 1 2.19 1 5c0 .92.55 2.25 1 3 1.34 2.25 1.78 2.78 2 4v1h5v-1c.22-1.22.66-1.75 2-4 .45-.75 1-2.08 1-3 0-2.81-2.48-5-5.5-5zm3.64 7.48c-.25.44-.47.8-.67 1.11-.86 1.41-1.25 2.06-1.45 3.23-.02.05-.02.11-.02.17H5c0-.06 0-.13-.02-.17-.2-1.17-.59-1.83-1.45-3.23-.2-.31-.42-.67-.67-1.11C2.44 6.78 2 5.65 2 5c0-2.2 2.02-4 4.5-4 1.22 0 2.36.42 3.22 1.19C10.55 2.94 11 3.94 11 5c0 .66-.44 1.78-.86 2.48zM4 14h5c-.23 1.14-1.3 2-2.5 2s-2.27-.86-2.5-2z"></path></svg></span>mẹo</div><div class="admonitionContent_BuS1"><p>Cách thiết lập IAM permission này chỉ phục vụ workshop và có thể không phù hợp với môi trường của bạn. Trong workshop, role InspectorCICDscan-role mới tạo tin cậy (trust) role gắn với EC2 instance đang chạy Jenkins. Jenkins sẽ sử dụng InspectorCICDscan-role. Vì vậy, khi dùng InspectorCICDscan-role, Jenkins sẽ đảm nhận IAM role gắn với EC2 instance, role có quyền truy cập dịch vụ Inspector Scan.</p></div></div>
+<div class="theme-admonition theme-admonition-tip admonition_xJq3 alert alert--success"><div class="admonitionHeading_Gvgb"><span class="admonitionIcon_Rf37"><svg viewBox="0 0 12 16"><path fill-rule="evenodd" d="M6.5 0C3.48 0 1 2.19 1 5c0 .92.55 2.25 1 3 1.34 2.25 1.78 2.78 2 4v1h5v-1c.22-1.22.66-1.75 2-4 .45-.75 1-2.08 1-3 0-2.81-2.48-5-5.5-5zm3.64 7.48c-.25.44-.47.8-.67 1.11-.86 1.41-1.25 2.06-1.45 3.23-.02.05-.02.11-.02.17H5c0-.06 0-.13-.02-.17-.2-1.17-.59-1.83-1.45-3.23-.2-.31-.42-.67-.67-1.11C2.44 6.78 2 5.65 2 5c0-2.2 2.02-4 4.5-4 1.22 0 2.36.42 3.22 1.19C10.55 2.94 11 3.94 11 5c0 .66-.44 1.78-.86 2.48zM4 14h5c-.23 1.14-1.3 2-2.5 2s-2.27-.86-2.5-2z"></path></svg></span>mẹo</div><div class="admonitionContent_BuS1"><p>Cách thiết lập IAM permission này chỉ phục vụ workshop và có thể không phù hợp với môi trường của bạn. Trong workshop, role InspectorCICDscan-role mới tạo tin cậy (trust) role gắn với EC2 instance đang chạy Jenkins. Nhờ vậy, thông qua role của instance, Jenkins có thể đảm nhận (assume) InspectorCICDscan-role, role có quyền truy cập dịch vụ Inspector Scan.</p></div></div>
 <h4 class="anchor anchorTargetStickyNavbar_Vzrq" id="cấu-hình-jenkins">Cấu hình Jenkins<a href="#cấu-hình-jenkins" class="hash-link" aria-label="Đường dẫn trực tiếp đến Cấu hình Jenkins" title="Đường dẫn trực tiếp đến Cấu hình Jenkins" translate="no">​</a></h4>
 <ol start="38">
 <li class="">

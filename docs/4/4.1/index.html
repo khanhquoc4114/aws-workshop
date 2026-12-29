@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="generator" content="Docusaurus v3.9.2">
 <title data-rh="true">Prioritizing findings at scale with automations | Threat Detection &amp; Response Workshop</title><meta data-rh="true" name="viewport" content="width=device-width,initial-scale=1"><meta data-rh="true" name="twitter:card" content="summary_large_image"><meta data-rh="true" property="og:image" content="https://khanhquoc4114.github.io/aws-workshop/img/aws-logo.png"><meta data-rh="true" name="twitter:image" content="https://khanhquoc4114.github.io/aws-workshop/img/aws-logo.png"><meta data-rh="true" property="og:url" content="https://khanhquoc4114.github.io/aws-workshop/docs/4/4.1"><meta data-rh="true" property="og:locale" content="en"><meta data-rh="true" property="og:locale:alternate" content="vi"><meta data-rh="true" name="docusaurus_locale" content="en"><meta data-rh="true" name="docsearch:language" content="en"><meta data-rh="true" name="docusaurus_version" content="current"><meta data-rh="true" name="docusaurus_tag" content="docs-default-current"><meta data-rh="true" name="docsearch:version" content="current"><meta data-rh="true" name="docsearch:docusaurus_tag" content="docs-default-current"><meta data-rh="true" property="og:title" content="Prioritizing findings at scale with automations | Threat Detection &amp; Response Workshop"><meta data-rh="true" name="description" content="Automate elevating finding severity"><meta data-rh="true" property="og:description" content="Automate elevating finding severity"><link data-rh="true" rel="icon" href="/aws-workshop/img/aws-logo.ico"><link data-rh="true" rel="canonical" href="https://khanhquoc4114.github.io/aws-workshop/docs/4/4.1"><link data-rh="true" rel="alternate" href="https://khanhquoc4114.github.io/aws-workshop/docs/4/4.1" hreflang="en"><link data-rh="true" rel="alternate" href="https://khanhquoc4114.github.io/aws-workshop/vi/docs/4/4.1" hreflang="vi"><link data-rh="true" rel="alternate" href="https://khanhquoc4114.github.io/aws-workshop/docs/4/4.1" hreflang="x-default"><script data-rh="true" type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"4. Managing and Prioritizing Security Findings","item":"https://khanhquoc4114.github.io/aws-workshop/docs/4/"},{"@type":"ListItem","position":2,"name":"4.1. Prioritizing findings at scale with automations","item":"https://khanhquoc4114.github.io/aws-workshop/docs/4/4.1"}]}</script><link rel="stylesheet" href="/aws-workshop/assets/css/styles.2fc93bf0.css">
-<script src="/aws-workshop/assets/js/runtime~main.a558f6fd.js" defer="defer"></script>
+<script src="/aws-workshop/assets/js/runtime~main.168b9138.js" defer="defer"></script>
 <script src="/aws-workshop/assets/js/main.3f555bfa.js" defer="defer"></script>
 </head>
 <body class="navigation-with-keyboard">
@@ -97,7 +97,7 @@
 <p>Keep the remaining default settings and click <strong>Create rule</strong>.</p>
 </li>
 <li class="">
-<p>To review a rule you created, you can click its <strong>Name</strong> on the Automations page. Click the name <strong>Tag Production findings</strong>.</p>
+<p>To review a rule you created, you can click its <strong>Name</strong> on the Automations page. Click the name <strong>Tag production findings</strong>.</p>
 </li>
 </ol>
 <p><img decoding="async" loading="lazy" alt="VPC" src="/aws-workshop/assets/images/s24b-4db00cb3358b4610f06393c3a72a6e96.png" width="1280" height="579" class="img_ev3q">
@@ -105,9 +105,9 @@ The other rule:
 <img decoding="async" loading="lazy" alt="VPC" src="/aws-workshop/assets/images/s24a-e02e9761ad5272df12b383811d128141.png" width="1280" height="614" class="img_ev3q"></p>
 <h4 class="anchor anchorTargetStickyNavbar_Vzrq" id="automate-adding-user-defined-fields-to-findings-aligned-to-organization-goals">Automate adding user defined fields to findings aligned to organization goals<a href="#automate-adding-user-defined-fields-to-findings-aligned-to-organization-goals" class="hash-link" aria-label="Direct link to Automate adding user defined fields to findings aligned to organization goals" title="Direct link to Automate adding user defined fields to findings aligned to organization goals" translate="no">​</a></h4>
 <p>The next automation is similar to the last rule. The difference is that user-defined fields are added to findings that meet the criteria of an organization goal, not to findings in production accounts. Here, the organization goal will be to secure AWS accounts and IAM, so your automation criteria will be findings from Security Hub controls for &quot;Account&quot; and &quot;IAM&quot;.</p>
-<ol start="35">
+<ol start="25">
 <li class="">
-<p>(The number 35 comes from the Workshop; it is not a mistake by the author) Go back to the <strong>Automations</strong> page in Security Hub.</p>
+<p>Go back to the <strong>Automations</strong> page in Security Hub.</p>
 </li>
 <li class="">
 <p>Click <strong>Create rule</strong>.</p>
@@ -142,7 +142,7 @@ The other rule:
 </li>
 </ol>
 <p><img decoding="async" loading="lazy" alt="VPC" src="/aws-workshop/assets/images/s45-4d4bb567c3308d107a92b5e26cc9c174.png" width="1280" height="464" class="img_ev3q"></p>
-<ol start="46">
+<ol start="36">
 <li class="">
 <p>Click <strong>Add another key-value pair</strong> under Automated action. Input &quot;security-goal&quot; for Key and &quot;account-and-iam&quot; for <strong>Value</strong>.</p>
 </li>
@@ -152,7 +152,7 @@ The other rule:
 </li>
 </ol>
 <h4 class="anchor anchorTargetStickyNavbar_Vzrq" id="review-findings-updated-by-automation-rules">Review findings updated by automation rules<a href="#review-findings-updated-by-automation-rules" class="hash-link" aria-label="Direct link to Review findings updated by automation rules" title="Direct link to Review findings updated by automation rules" translate="no">​</a></h4>
-<ol start="48">
+<ol start="38">
 <li class="">
 <p>In Security Hub, open the <strong>Findings</strong> page.</p>
 </li>
